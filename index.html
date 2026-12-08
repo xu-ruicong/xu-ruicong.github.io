@@ -105,10 +105,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .mail code{font:500 15px var(--sans);color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:10px;overflow-wrap:anywhere}
 .mail button,.play{font:600 14px var(--sans);min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer}
 .mail button:hover,.play:hover{background:rgba(255,255,255,.08)}
-.prof{display:flex;flex-wrap:wrap;gap:8px}
-.prof a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8eeff;text-decoration:none;font-size:14px;font-weight:500}
-.prof a:hover{border-color:var(--glow);color:#fff}
-.prof i{width:9px;height:9px;border-radius:50%;background:var(--c,#6cc6ff);font-style:normal}
+.prof{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.prof a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px 0 9px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 18px -10px rgba(0,0,0,.7);color:#fff;text-decoration:none;font:600 14px var(--sans);transition:transform .15s,border-color .15s,background .15s}
+.prof a::after{content:"\2197";margin-left:auto;font-size:15px;line-height:1;color:#9fb0d4;transition:color .15s,transform .15s}
+.prof a:hover{transform:translateY(-2px);border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,transparent),rgba(255,255,255,.05))}
+.prof a:hover::after{color:#fff;transform:translate(1px,-1px)}
+.prof a:active{transform:translateY(0)}
+.prof a:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.prof i{flex:0 0 28px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 11px/1 var(--sans);font-style:normal;color:#fff;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid color-mix(in srgb,var(--c) 65%,transparent)}
+@media (prefers-reduced-motion:reduce){.prof a,.prof a::after{transition:none}.prof a:hover{transform:none}}
 .simtabs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03);max-width:100%}
 .simtabs button{font:600 13.5px var(--sans);color:#aebbd8;background:none;border:0;border-radius:8px;min-height:34px;padding:0 13px;cursor:pointer}
 .simtabs button:hover{color:#fff}
@@ -123,7 +128,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:14px;color:#9fb0d4;margin-top:8px}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "lk"}.stage{height:280px}}
-@media (max-width:600px){.simtabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.simtabs button{font-size:12.5px;line-height:1.25;padding:5px 8px}.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
+@media (max-width:600px){.prof{gap:8px}.prof a{font-size:13px;gap:8px;padding:0 10px 0 8px;min-height:44px}.prof i{flex-basis:24px;width:24px;height:24px;font-size:10px}.simtabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.simtabs button{font-size:12.5px;line-height:1.25;padding:5px 8px}.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -153,13 +158,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         </div>
       </div>
       <div class="lkb prof">
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=9OT8J_sAAAAJ" style="--c:#4b8bf5"><i></i>Google Scholar</a>
-        <a href="https://orcid.org/0000-0002-3463-8606" style="--c:#a6ce39"><i></i>ORCID</a>
-        <a href="https://researchmap.jp/xuruicong" style="--c:#7fd3d0"><i></i>researchmap</a>
-        <a href="https://www.researchgate.net/profile/Ruicong-Xu" style="--c:#40ba9b"><i></i>ResearchGate</a>
-        <a href="https://www.scopus.com/authid/detail.uri?authorId=57208902114" style="--c:#ff8200"><i></i>Scopus</a>
-        <a href="https://sciprofiles.com/profile/RuicongXU" style="--c:#9b8cff"><i></i>SciProfiles</a>
-        <a href="https://loop.frontiersin.org/people/1633442/overview" style="--c:#ff6b6b"><i></i>Frontiers Loop</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=9OT8J_sAAAAJ" style="--c:#4b8bf5"><i aria-hidden="true">GS</i>Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-3463-8606" style="--c:#a6ce39"><i aria-hidden="true">OR</i>ORCID</a>
+        <a href="https://researchmap.jp/xuruicong" style="--c:#7fd3d0"><i aria-hidden="true">rm</i>researchmap</a>
+        <a href="https://www.researchgate.net/profile/Ruicong-Xu" style="--c:#40ba9b"><i aria-hidden="true">RG</i>ResearchGate</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57208902114" style="--c:#ff8200"><i aria-hidden="true">Sc</i>Scopus</a>
+        <a href="https://sciprofiles.com/profile/RuicongXU" style="--c:#9b8cff"><i aria-hidden="true">SP</i>SciProfiles</a>
+        <a href="https://loop.frontiersin.org/people/1633442/overview" style="--c:#ff6b6b"><i aria-hidden="true">FL</i>Frontiers Loop</a>
       </div>
       <figure class="figb">
         <div class="simtabs" role="tablist" aria-label="Animated schematics">
