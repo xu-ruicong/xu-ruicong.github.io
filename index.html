@@ -262,11 +262,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .ab .bio p{margin:16px 0 0}
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .kw .chip{background:var(--tint);border-color:transparent}
-.lg2{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
-.lg2 h3,.cv h3{font:600 15px var(--sans);color:var(--mute);margin-bottom:10px;letter-spacing:0}
-.lg2 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
-.lg2 dt{font-weight:600}
-.lg2 dd{margin:0;color:var(--mute)}
+.lg2{margin-top:30px;padding-top:22px;border-top:1px solid var(--rule)}
+.cv h3{font:600 15px var(--sans);color:var(--mute);margin-bottom:10px;letter-spacing:0}
+.lg2 h3{font:700 19px/1.3 var(--sans);color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lc{display:flex;flex-direction:column;gap:2px;padding:13px 13px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.lc .nm{font:700 18px/1.25 var(--sans);color:var(--ink)}
+.lc .sub{font-size:12.5px;line-height:1.35;color:var(--mute);margin-bottom:8px}
+.lc .lv{align-self:flex-start;margin-top:auto;font:700 12.5px/1 var(--sans);padding:5px 9px;border-radius:7px;background:color-mix(in srgb,var(--cher) 11%,var(--card));color:color-mix(in srgb,var(--cher) 80%,var(--ink));border:1px solid color-mix(in srgb,var(--cher) 24%,var(--card))}
+.lc .lv.nat{background:var(--tint);color:var(--ink);border-color:var(--rule)}
+@media(max-width:560px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;padding:14px 0 16px 22px;border-left:2px solid var(--rule)}
@@ -305,13 +310,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <span class="chip">Aerosol control technology</span><span class="chip">Nuclear severe accident</span><span class="chip">Nuclear decommissioning</span><span class="chip">Reactor thermal-hydraulics</span><span class="chip">Liquid-metal fast reactor</span><span class="chip">Aerosol agglomeration</span><span class="chip">Laser cleaning and cutting</span><span class="chip">Particle bed</span><span class="chip">Multiphase flow</span><span class="chip">Source-term analysis</span><span class="chip">Material eutectics</span>
       </div>
       <div class="lg2">
-        <h3><span lang="en">Languages</span><span lang="ja">語学</span><span lang="zh-CN">语言能力</span></h3>
-        <dl>
-          <dt><span lang="en">Chinese</span><span lang="ja">中国語</span><span lang="zh-CN">汉语</span></dt><dd><span lang="en">Mandarin and Teochew native, Cantonese fluent</span><span lang="ja">普通話・潮州語（母語）、広東語（流暢）</span><span lang="zh-CN">普通话、潮汕话（母语），粤语（流利）</span></dd>
-          <dt><span lang="en">Japanese</span><span lang="ja">日本語</span><span lang="zh-CN">日语</span></dt><dd>JLPT N1</dd>
-          <dt><span lang="en">English</span><span lang="ja">英語</span><span lang="zh-CN">英语</span></dt><dd>CET-6</dd>
-          <dt><span lang="en">French</span><span lang="ja">フランス語</span><span lang="zh-CN">法语</span></dt><dd>DELF B2</dd>
-        </dl>
+        <h3><span lang="en">Languages</span><span lang="ja">語学力</span><span lang="zh-CN">语言能力</span></h3>
+        <div class="lgrid">
+          <div class="lc"><span class="nm">普通话</span><span class="sub"><span lang="en">Mandarin Chinese</span><span lang="ja">中国語（標準語）</span><span lang="zh-CN">汉语</span></span><span class="lv nat"><span lang="en">Native</span><span lang="ja">母語</span><span lang="zh-CN">母语</span></span></div>
+          <div class="lc"><span class="nm">潮汕话</span><span class="sub"><span lang="en">Teochew</span><span lang="ja">潮州語</span><span lang="zh-CN">汉语方言</span></span><span class="lv nat"><span lang="en">Native</span><span lang="ja">母語</span><span lang="zh-CN">母语</span></span></div>
+          <div class="lc"><span class="nm">粤语</span><span class="sub"><span lang="en">Cantonese</span><span lang="ja">広東語</span><span lang="zh-CN">汉语方言</span></span><span class="lv nat"><span lang="en">Fluent</span><span lang="ja">流暢</span><span lang="zh-CN">流利</span></span></div>
+          <div class="lc"><span class="nm">日本語</span><span class="sub"><span lang="en">Japanese</span><span lang="zh-CN">日语</span></span><span class="lv" title="Japanese-Language Proficiency Test, Level N1">JLPT N1</span></div>
+          <div class="lc"><span class="nm">English</span><span class="sub"><span lang="ja">英語</span><span lang="zh-CN">英语</span></span><span class="lv" title="College English Test, Band 6">CET-6</span></div>
+          <div class="lc"><span class="nm">Français</span><span class="sub"><span lang="en">French</span><span lang="ja">フランス語</span><span lang="zh-CN">法语</span></span><span class="lv" title="Diplôme d’études en langue française, B2">DELF B2</span></div>
+        </div>
       </div>
     </div>
     <div class="cv">
@@ -539,7 +546,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <li class="pi" data-lead="1"><span class="t">Experimental study on submicron aerosol removal under induced flow in severe-accident-affected reactor decommissioning</span><span class="a">Kumar R, <b>Xu R*</b>, Ahmed Z*, Sharma AK, Yokoyama R, Miwa S, Suzuki S, Okamoto K</span><span class="v"><i>Progress in Nuclear Energy</i>, 195: 106317. <a href="https://doi.org/10.1016/j.pnucene.2026.106317">doi:10.1016/j.pnucene.2026.106317</a><span class="tg"><span class="chip if">IF 3.2 · Q1<span lang="zh-CN"> · 新锐3区</span></span></span></span></li>
 <li class="pi" data-lead="1"><span class="t">Experimental and numerical analysis of boron diffusion in eutectic melt under uniform radiative heating of B4C-SS control rod composites</span><span class="a">Ahmed Z, Kumar R*, Sharma AK, <b>Xu R*</b>, Yokoyama R, Nishimura Y, Villanueva W, Yamano H, Pellegrini M, Okamoto K</span><span class="v"><i>International Communications in Heat and Mass Transfer</i>, 170: 110016. <a href="https://doi.org/10.1016/j.icheatmasstransfer.2025.110016">doi:10.1016/j.icheatmasstransfer.2025.110016</a><span class="tg"><span class="chip if">IF 6.2 · Q1<span lang="zh-CN"> · 新锐2区 Top</span></span></span></span></li>
 <li class="pi" data-lead="1"><span class="t">Assessment of a Two-Layer Material Point Method for Three-Dimensional Water-Granular Sloshing</span><span class="a">Xu Y, <b>Xu R*</b></span><span class="v"><i>Applied Sciences</i>, 16(19): 9743. <a href="https://doi.org/10.3390/app16199743">doi:10.3390/app16199743</a><span class="tg"><span class="chip if">IF 2.9 · Q2<span lang="zh-CN"> · 新锐3区</span></span></span></span></li>
-<li class="pi" data-lead="0"><span class="t">Acoustic sensing of boiling heat flux: Deep sequence models reconstruct heat-flux trajectories from a single hydrophone</span><span class="a">Zhou W*, <b>Xu R</b>, Wang H, Nishimura Y, Wang K, Shi W, Jiao G, Tao L, Li S</span><span class="v"><i>Engineering Physics Review Letters</i>, 1–13 (published online 15 Nov 2026). <a href="https://eprl.edpsciences.org">link</a><span class="tg"><span class="chip ">Non-SCI</span></span></span></li>
+<li class="pi" data-lead="0"><span class="t">Acoustic sensing of boiling heat flux: Deep sequence models reconstruct heat-flux trajectories from a single hydrophone</span><span class="a">Zhou W*, <b>Xu R</b>, Wang H, Nishimura Y, Wang K, Shi W, Jiao G, Tao L, Li S</span><span class="v"><i>Engineering Physics Review Letters</i>, 1: 014701. <a href="https://doi.org/10.1051/eprl/20260001">doi:10.1051/eprl/20260001</a><span class="tg"><span class="chip ">Non-SCI</span></span></span></li>
 </ol></details>
 <details class="yr"><summary><span>2025<span class="n">6</span></span></summary><ol>
 <li class="pi" data-lead="1"><span class="t">Enhanced hazardous aerosol mitigation from laser-irradiated surfaces using an optimized electrically charged spray system</span><span class="a"><b>Xu R*</b>, Sharma AK, Kumar R, Ahmed Z*, Laffolley H, Yokoyama R, Miwa S*, Suzuki S</span><span class="v"><i>Chemical Engineering Science</i>, 318: 122192. <a href="https://doi.org/10.1016/j.ces.2025.122192">doi:10.1016/j.ces.2025.122192</a><span class="tg"><span class="chip if">IF 5.1 · Q2<span lang="zh-CN"> · 新锐1区 Top</span></span></span></span></li>
