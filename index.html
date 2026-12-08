@@ -311,6 +311,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .ev::after{content:"";position:absolute;top:26px;width:12px;height:2px;background:color-mix(in srgb,var(--c) 45%,transparent)}
 .ev.l::after{right:-12px}.ev.r::after{left:-12px}
 .ev:first-child::before{background:var(--c)}
+.ev .bar{position:absolute;top:27px;width:5px;height:0;border-radius:3px;background:color-mix(in srgb,var(--c) 70%,transparent);z-index:0}
+.ev.l .bar{right:calc(-16.5px + 7px * var(--lane, 0))}.ev.r .bar{left:calc(-16.5px + 7px * var(--lane, 0))}
+.ev::before{z-index:2}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.when .dur{font:600 11.5px/1.5 var(--sans);padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--c);white-space:nowrap}
+.when .dur:empty{display:none}
+.cvnote{margin:10px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
 .evc{border:1px solid var(--rule);border-radius:14px;padding:13px 15px 14px;background:var(--card);box-shadow:0 6px 18px -14px rgba(12,20,36,.35)}
 .ev .kind{display:none;font:600 12px var(--sans);font-style:normal;color:var(--c);margin-bottom:2px}
 .ev .kind i{display:none}
@@ -322,7 +329,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .logos img{height:36px;width:auto;max-width:168px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:5px 8px;box-sizing:content-box}
 .logos img.sq{height:50px}
 @media (max-width:980px){.ab{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.cvhead{display:none}.tlx{grid-template-columns:22px minmax(0,1fr);row-gap:12px}.tlx::before{left:10px}.ev,.ev.l,.ev.r{grid-column:2;grid-row:auto}.ev.l::before,.ev.r::before{left:-18px;right:auto}.ev.l::after,.ev.r::after{left:-7px;right:auto;width:7px}.ev .kind{display:block}.logos img{height:32px}}
+@media (max-width:640px){.cvhead{display:none}.tlx{grid-template-columns:22px minmax(0,1fr);row-gap:12px}.tlx::before{left:10px}.ev,.ev.l,.ev.r{grid-column:2;grid-row:auto}.ev.l::before,.ev.r::before{left:-18px;right:auto}.ev.l::after,.ev.r::after{left:-7px;right:auto;width:7px}.ev.l .bar{left:calc(-17px - 6px * var(--lane, 0));right:auto}.ev.r .bar{left:calc(-10px + 6px * var(--lane, 0));right:auto}.ev .kind{display:block}.logos img{height:32px}}
 </style>
 <section class="sec" id="about">
   <div class="wrap ab">
@@ -365,56 +372,56 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="cv">
       <div class="cvhead"><h3 class="l"><i></i><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></h3><h3 class="r"><i></i><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></h3></div>
       <ol class="tlx">
-          <li class="ev r" style="--r:1"><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><time><span lang="en">2024.11 – now</span><span lang="fr">2024.11 – aujourd’hui</span><span lang="ja">2024.11 – 現在</span><span lang="zh-CN">2024.11 – 至今</span></time>
+          <li data-s="2024.11" data-e="now" class="ev r" style="--r:1"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><div class="when"><time><span lang="en">2024.11 – now</span><span lang="fr">2024.11 – aujourd’hui</span><span lang="ja">2024.11 – 現在</span><span lang="zh-CN">2024.11 – 至今</span></time><span class="dur"></span></div>
             <div class="logos"><img class="sq" src="img/l-utokyo.webp" alt="The University of Tokyo"></div>
             <b lang="en">Project Researcher, The University of Tokyo</b><b lang="fr">Chercheur sur projet, Université de Tokyo</b><b lang="ja">特任研究員　東京大学</b><b lang="zh-CN">特任研究员，东京大学</b>
             <span lang="en">Nuclear Professional School, Graduate School of Engineering. Hosts: Prof. Koji Okamoto, Assoc. Prof. Shuichiro Miwa, Dr. Shunichi Suzuki</span><span lang="fr">École professionnelle d’ingénierie nucléaire, École supérieure d’ingénierie. Accueil : Pr Koji Okamoto, Pr associé Shuichiro Miwa, Dr Shunichi Suzuki</span>
             <span lang="ja">大学院工学系研究科 原子力専攻。受入教員：岡本孝司 名誉教授、三輪修一郎 准教授、鈴木俊一 上席研究員</span>
             <span lang="zh-CN">工学系研究科原子力专攻。合作导师：冈本孝司 教授（现名誉教授）、三轮修一郎 副教授、铃木俊一 上席研究员（教授级）</span>
           </div></li>
-          <li class="ev l" style="--r:2"><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><time>2021.10 – 2024.09</time>
+          <li data-s="2021.10" data-e="2024.09" class="ev l" style="--r:2"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><div class="when"><time>2021.10 – 2024.09</time><span class="dur"></span></div>
             <div class="logos"><img class="sq" src="img/l-utokyo.webp" alt="The University of Tokyo"></div>
             <b lang="en">Ph.D. in Engineering, The University of Tokyo</b><b lang="fr">Doctorat en ingénierie, Université de Tokyo</b><b lang="ja">博士（工学）東京大学</b><b lang="zh-CN">工学博士，东京大学</b>
             <span lang="en">Department of Nuclear Engineering and Management. Thesis: Study on optimization of efficient aerosol control and removal for Fukushima Daiichi decommissioning: from laser-induced aerosol generation to spray scavenging. Supervisors: Prof. Koji Okamoto (now Professor Emeritus), Assoc. Prof. Shuichiro Miwa, Dr. Shunichi Suzuki (Senior Researcher)</span><span lang="fr">Département de génie nucléaire et de gestion. Thèse : Study on optimization of efficient aerosol control and removal for Fukushima Daiichi decommissioning: from laser-induced aerosol generation to spray scavenging. Directeurs de thèse : Pr Koji Okamoto (aujourd’hui professeur émérite), Pr associé Shuichiro Miwa, Dr Shunichi Suzuki (chercheur senior)</span>
             <span lang="ja">大学院工学系研究科 原子力国際専攻。博士論文：Study on optimization of efficient aerosol control and removal for Fukushima Daiichi decommissioning: from laser-induced aerosol generation to spray scavenging。指導教員：岡本孝司 教授（現 名誉教授）、三輪修一郎 准教授、鈴木俊一 上席研究員</span>
             <span lang="zh-CN">工学系研究科原子力国际专攻。博士课题：Study on optimization of efficient aerosol control and removal for Fukushima Daiichi decommissioning: from laser-induced aerosol generation to spray scavenging。导师：冈本孝司 教授（现名誉教授）、三轮修一郎 副教授、铃木俊一 上席研究员（教授级）</span>
           </div></li>
-          <li class="ev l" style="--r:6"><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><time>2019.08 – 2021.06</time>
+          <li data-s="2019.08" data-e="2021.06" class="ev l" style="--r:6"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><div class="when"><time>2019.08 – 2021.06</time><span class="dur"></span></div>
             <div class="logos"><img class="sq" src="img/l-sysu.webp" alt="Sun Yat-sen University"></div>
             <b lang="en">M.Eng., Sun Yat-sen University</b><b lang="fr">Master en ingénierie, Université Sun Yat-sen</b><b lang="ja">修士（工学）中山大学</b><b lang="zh-CN">工程硕士，中山大学</b>
             <span lang="en">Sino-French Institute of Nuclear Engineering and Technology. Outstanding Graduate; CTI-accredited French engineering diploma. Thesis: Numerical simulation on debris bed formation behavior using the MPS method. Supervisors: Prof. Songbai Cheng, Assoc. Prof. Xiaoxing Liu</span><span lang="fr">Institut franco-chinois de l’énergie nucléaire (IFCEN). Diplômé d’excellence ; diplôme d’ingénieur accrédité par la CTI. Mémoire : Numerical simulation on debris bed formation behavior using the MPS method. Encadrants : Pr Songbai Cheng, Pr associé Xiaoxing Liu</span>
             <span lang="ja">中仏核工程・技術学院。優秀卒業生、フランス CTI 認定エンジニア学位。修士論文：Numerical simulation on debris bed formation behavior using the MPS method。指導教員：成松柏 教授、劉暁星 准教授</span>
             <span lang="zh-CN">中法核工程与技术学院。优秀毕业生，获 CTI 认证法国工程师文凭。硕士课题：Numerical simulation on debris bed formation behavior using the MPS method。导师：成松柏 教授、刘晓星 副教授</span>
           </div></li>
-          <li class="ev r" style="--r:7"><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><time>2020.12 – 2021.05</time>
+          <li data-s="2020.12" data-e="2021.05" class="ev r" style="--r:7"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><div class="when"><time>2020.12 – 2021.05</time><span class="dur"></span></div>
             <div class="logos"><img class="sq" src="img/l-tsinghua.webp" alt="Tsinghua University"></div>
             <b lang="en">Research Intern, Tsinghua University</b><b lang="fr">Stagiaire de recherche, Université Tsinghua</b><b lang="ja">研究インターン　清華大学</b><b lang="zh-CN">科研实习，清华大学</b>
             <span lang="en">Institute of Nuclear and New Energy Technology, six months. Supervisor: Assoc. Prof. Jun Sun</span><span lang="fr">Institut des technologies nucléaires et des énergies nouvelles, six mois. Encadrant : Pr associé Jun Sun</span>
             <span lang="ja">核・新エネルギー技術研究院（6 か月）。指導：孫俊 准教授</span>
             <span lang="zh-CN">核能与新能源技术研究院，共六个月。导师：孙俊 副教授</span>
           </div></li>
-          <li class="ev r" style="--r:11"><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><time>2020.07 – 2020.08</time>
+          <li data-s="2020.07" data-e="2020.08" class="ev r" style="--r:11"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><div class="when"><time>2020.07 – 2020.08</time><span class="dur"></span></div>
             <div class="logos"><img src="img/l-cgn.webp" alt="China General Nuclear Power Group"></div>
             <b lang="en">System Evaluation Engineer Intern, China General Nuclear Power Group</b><b lang="fr">Ingénieur stagiaire en évaluation des systèmes, China General Nuclear Power Group (CGN)</b><b lang="ja">システム評価エンジニア・インターン　中国広核集団（CGN）</b><b lang="zh-CN">系统评估工程师实习，中广核集团</b>
             <span lang="en">Suzhou Nuclear Power Research Institute, Nuclear Safety and Operation Technology Center, two months</span><span lang="fr">Suzhou Nuclear Power Research Institute, Centre de technologies de sûreté et d’exploitation nucléaires, deux mois</span>
             <span lang="ja">蘇州熱工研究院 原子力安全・運転技術センター（2 か月）</span>
             <span lang="zh-CN">苏州热工研究院有限公司 核安全与运行技术中心，共两个月</span>
           </div></li>
-          <li class="ev l" style="--r:12"><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><time>2020.01 – 2020.06</time>
+          <li data-s="2020.01" data-e="2020.06" class="ev l" style="--r:12"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><div class="when"><time>2020.01 – 2020.06</time><span class="dur"></span></div>
             <div class="logos"><img src="img/l-uga.webp" alt="Université Grenoble Alpes"></div>
             <b lang="en">Exchange semester, Grenoble INP – Phelma, France</b><b lang="fr">Semestre d’échange, Grenoble INP – Phelma, France</b><b lang="ja">交換留学　グルノーブル工科大学 Phelma（フランス）</b><b lang="zh-CN">交换学习，格勒诺布尔国立综合理工学院（Grenoble INP-Phelma）</b>
             <span lang="en">Université Grenoble Alpes. Programme: Electrochemistry and processes for energy and the environment (EPEE)</span><span lang="fr">Université Grenoble Alpes. Filière : Électrochimie et procédés pour l’énergie et l’environnement (EPEE)</span>
             <span lang="ja">グルノーブル・アルプ大学。専攻：エネルギー・環境のための電気化学プロセス（EPEE）</span>
             <span lang="zh-CN">法国格勒诺布尔-阿尔卑斯大学。专业：能源与环境的电化学过程（EPEE）</span>
           </div></li>
-          <li class="ev l" style="--r:16"><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><time>2015.08 – 2019.06</time>
+          <li data-s="2015.08" data-e="2019.06" class="ev l" style="--r:16"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Education</span><span lang="fr">Formation</span><span lang="ja">学歴</span><span lang="zh-CN">教育背景</span></em><div class="when"><time>2015.08 – 2019.06</time><span class="dur"></span></div>
             <div class="logos"><img class="sq" src="img/l-sysu.webp" alt="Sun Yat-sen University"></div>
             <b lang="en">B.Eng., Sun Yat-sen University</b><b lang="fr">Licence en ingénierie, Université Sun Yat-sen</b><b lang="ja">学士（工学）中山大学</b><b lang="zh-CN">工学学士，中山大学</b>
             <span lang="en">Sino-French Institute of Nuclear Engineering and Technology. Recommended for postgraduate study without examination</span><span lang="fr">Institut franco-chinois de l’énergie nucléaire (IFCEN). Admis en master sur dossier, sans concours</span>
             <span lang="ja">中仏核工程・技術学院。大学院推薦入学資格を取得</span>
             <span lang="zh-CN">中法核工程与技术学院。获推免保研资格</span>
           </div></li>
-          <li class="ev r" style="--r:17"><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><time>2018.07 – 2018.08</time>
+          <li data-s="2018.07" data-e="2018.08" data-m="1" class="ev r" style="--r:17"><i class="bar" aria-hidden="true"></i><div class="evc"><em class="kind"><span lang="en">Employment and internships</span><span lang="fr">Expérience professionnelle et stages</span><span lang="ja">職歴・インターンシップ</span><span lang="zh-CN">工作与实习经历</span></em><div class="when"><time>2018.07 – 2018.08</time><span class="dur"></span></div>
             <div class="logos"><img src="img/l-cgn.webp" alt="China General Nuclear Power Group"></div>
             <b lang="en">Assistant Engineer Intern, China General Nuclear Power Group</b><b lang="fr">Ingénieur assistant stagiaire, China General Nuclear Power Group (CGN)</b><b lang="ja">アシスタントエンジニア・インターン　中国広核集団（CGN）</b><b lang="zh-CN">助理工程师实习，中广核集团</b>
             <span lang="en">Yangjiang Nuclear Power Co., Ltd., one month in the production service, technical and I&amp;C departments</span><span lang="fr">Yangjiang Nuclear Power Co., Ltd., un mois dans les services production, technique et contrôle-commande</span>
@@ -422,6 +429,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
             <span lang="zh-CN">阳江核电有限公司，共一个月；部门：生产服务部、技术部、仪控部</span>
           </div></li>
       </ol>
+      <p class="cvnote"><span lang="en">Bars along the axis span the dates of each period, so overlapping periods run side by side.</span><span lang="fr">Les barres le long de l’axe couvrent les dates de chaque période ; les périodes qui se chevauchent apparaissent côte à côte.</span><span lang="ja">軸上のバーは各期間の開始から終了までを示し、重なる期間は並んで表示されます。</span><span lang="zh-CN">时间轴上的色条对应每段经历的起止时间，重叠的经历会并排显示。</span></p>
     </div>
   </div>
 </section>
@@ -928,6 +936,49 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     });
   }
 
+  /* durations on the CV timeline */
+  function updateDur() {
+    const l = root.getAttribute('data-l'), now = new Date();
+    const U = {en: [y => y + ' yr', m => m + ' mo', ' '], fr: [y => y + (y > 1 ? ' ans' : ' an'), m => m + ' mois', ' '], ja: [y => y + '年', m => m + 'か月', ''], zh: [y => y + '年', m => m + '个月', '']}[l] || null;
+    document.querySelectorAll('.tlx .ev').forEach(ev => {
+      const [sy, sm] = ev.dataset.s.split('.').map(Number);
+      const [ey, em] = ev.dataset.e === 'now' ? [now.getFullYear(), now.getMonth() + 1] : ev.dataset.e.split('.').map(Number);
+      const months = Number(ev.dataset.m) || Math.max(1, (ey - sy) * 12 + (em - sm) + 1);
+      const y = Math.floor(months / 12), m = months % 12;
+      if (U) ev.querySelector('.dur').textContent = (y ? U[0](y) : '') + (y && m ? U[2] : '') + (m ? U[1](m) : '');
+    });
+  }
+
+  /* bars on the CV axis span each period's real dates: dates map to heights through the card positions (end date = card dot) */
+  const tlx = document.querySelector('.tlx');
+  function placeBars() {
+    if (!tlx) return;
+    const now = new Date(), nowV = now.getFullYear() + (now.getMonth() + 1) / 12;
+    const val = (d, end) => d === 'now' ? nowV : (([y, m]) => y + (end ? m : m - 1) / 12)(d.split('.').map(Number));
+    const evs = [...tlx.querySelectorAll('.ev')];
+    const pts = evs.map(ev => [val(ev.dataset.e, true), ev.offsetTop + 27]).sort((a, b) => b[0] - a[0]);
+    const first = Math.min(...evs.map(ev => val(ev.dataset.s, false)));
+    pts.push([first, Math.max(pts[pts.length - 1][1] + 20, tlx.clientHeight - 6)]);
+    const yOf = v => {
+      if (v >= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) if (v >= pts[i][0]) { const [v0, y0] = pts[i - 1], [v1, y1] = pts[i]; return y0 + (y1 - y0) * (v0 - v) / ((v0 - v1) || 1); }
+      return pts[pts.length - 1][1];
+    };
+    /* periods on the same side that overlap in time get separate lanes */
+    ['l', 'r'].forEach(side => {
+      const ends = [];
+      evs.filter(ev => ev.classList.contains(side)).sort((a, b) => val(a.dataset.s, false) - val(b.dataset.s, false)).forEach(ev => {
+        const s0 = val(ev.dataset.s, false); let k = ends.findIndex(e => e <= s0); if (k < 0) k = ends.length;
+        ends[k] = val(ev.dataset.e, true); ev.style.setProperty('--lane', k);
+      });
+    });
+    evs.forEach(ev => {
+      const y0 = yOf(val(ev.dataset.e, true)), y1 = yOf(val(ev.dataset.s, false)), b = ev.querySelector('.bar');
+      b.style.top = (y0 - ev.offsetTop) + 'px'; b.style.height = Math.max(6, y1 - y0) + 'px';
+    });
+  }
+  if (tlx) { new ResizeObserver(placeBars).observe(tlx); window.addEventListener('load', placeBars); }
+
   /* featured carousel */
   const car = document.getElementById('car');
   function step(dir) { const c = car.querySelector('.fc'); const w = c ? c.getBoundingClientRect().width + 18 : 320; car.scrollBy({left: dir * w, behavior: 'smooth'}); }
@@ -1034,9 +1085,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   chartObserver.observe(chart);
   fetch('scholar.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.citations) { gs = d; showGs(); drawChart(); } }).catch(() => {});
 
-  langBtns.forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l, true); updateDue(); showGs(); }));
+  langBtns.forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l, true); updateDue(); updateDur(); placeBars(); showGs(); }));
   setLang(root.getAttribute('data-l'), false);
   updateDue();
+  updateDur();
+  placeBars();
   showGs();
   filterPubs();
 
