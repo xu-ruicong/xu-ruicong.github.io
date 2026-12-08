@@ -113,13 +113,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .play{position:absolute;right:10px;bottom:10px;min-height:34px;font-size:13px;background:rgba(7,14,31,.7)}
 .figb figcaption{font-size:13.5px;color:#93a3c6;margin-top:10px;line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border-top:1px solid rgba(255,255,255,.12)}
-.stats div{padding:20px 16px 26px 0;grid-column:span 4}
-.stats div:nth-child(n+6){grid-column:span 5;border-top:1px solid rgba(255,255,255,.07)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border-top:1px solid rgba(255,255,255,.12)}
+.stats div{padding:20px 16px 26px 0}
+.stats div:nth-child(n+6){border-top:1px solid rgba(255,255,255,.07)}
 .stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:14px;color:#9fb0d4;margin-top:8px}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "lk"}.stage{height:280px}}
-@media (max-width:600px){.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;grid-column:auto;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
+@media (max-width:600px){.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -172,6 +172,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="stats">
       <div><b>41</b><span><span lang="en">SCI journal papers</span><span lang="fr">Articles dans des revues SCI</span><span lang="ja">SCI 論文</span><span lang="zh-CN">SCI 期刊论文</span></span></div>
       <div><b>35</b><span><span lang="en">As first or corresponding author</span><span lang="fr">En premier auteur ou auteur correspondant</span><span lang="ja">筆頭・責任著者</span><span lang="zh-CN">第一/通讯作者</span></span></div>
+      <div><b id="stC">528</b><span><span lang="en">Citations (Google Scholar)</span><span lang="fr">Citations (Google Scholar)</span><span lang="ja">被引用数（Google Scholar）</span><span lang="zh-CN">总被引（Google Scholar）</span></span></div>
       <div><b>2</b><span><span lang="en">Books (Springer, Tsinghua UP)</span><span lang="fr">Ouvrages (Springer, Tsinghua UP)</span><span lang="ja">専門書</span><span lang="zh-CN">学术专著</span></span></div>
       <div><b>4</b><span><span lang="en">Major research projects</span><span lang="fr">Grands projets de recherche</span><span lang="ja">主要プロジェクト</span><span lang="zh-CN">主要科研项目</span></span></div>
       <div><b>13</b><span><span lang="en">Awards and honors</span><span lang="fr">Prix et distinctions</span><span lang="ja">受賞・表彰</span><span lang="zh-CN">奖励与荣誉</span></span></div>
@@ -933,6 +934,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   const NOTE = {en: 'Citations synced daily from Google Scholar', fr: 'Citations synchronisées chaque jour depuis Google Scholar', ja: 'Google Scholar から被引用数を毎日自動更新', zh: '被引数据每日自动同步自 Google Scholar'};
   function showGs() {
     document.getElementById('gsC').textContent = String(gs.citations);
+    document.getElementById('stC').textContent = String(gs.citations);
     document.getElementById('gsH').textContent = String(gs.h_index);
     document.getElementById('gsI').textContent = String(gs.i10_index);
     document.getElementById('gsU').textContent = String(gs.updated);
