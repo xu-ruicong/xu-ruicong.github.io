@@ -1035,10 +1035,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   const cv = document.getElementById('sim'), ctx = cv.getContext('2d');
   const playBtn = document.getElementById('play');
   const LBL = {
-    en: {laser: 'Laser', aer: 'Aerosol', air: 'Supply air', spray: 'Charged spray', sprayS: 'Spray', mist: 'Charged mist', mistS: 'Mist', filt: 'Filter', a: '(a) Generation', b: '(b) Migration', c: '(c) Agglomeration', d: '(d) Removal'},
-    fr: {laser: 'Laser', aer: 'Aérosol', air: 'Air soufflé', spray: 'Pulvérisation chargée', sprayS: 'Spray', mist: 'Brume chargée', mistS: 'Brume', filt: 'Filtre', a: '(a) Génération', b: '(b) Migration', c: '(c) Agglomération', d: '(d) Élimination'},
-    ja: {laser: 'レーザー', aer: 'エアロゾル', air: '給気', spray: '帯電スプレイ', sprayS: 'スプレイ', mist: '帯電ミスト', mistS: 'ミスト', filt: 'フィルタ', a: '(a) 発生', b: '(b) 移行', c: '(c) 凝集', d: '(d) 除去'},
-    zh: {laser: '激光', aer: '气溶胶', air: '送风', spray: '荷电喷淋', sprayS: '喷淋', mist: '荷电水雾', mistS: '水雾', filt: '过滤器', a: '(a) 产生', b: '(b) 迁移', c: '(c) 团聚', d: '(d) 去除'}
+    en: {laser: 'Laser', aer: 'Aerosol', air: 'Ventilation', spray: 'Charged spray', sprayS: 'Spray', mist: 'Charged mist', mistS: 'Mist', filt: 'Filter', a: '(a) Generation', b: '(b) Migration', c: '(c) Agglomeration', d: '(d) Removal'},
+    fr: {laser: 'Laser', aer: 'Aérosol', air: 'Ventilation', spray: 'Pulvérisation chargée', sprayS: 'Spray', mist: 'Brume chargée', mistS: 'Brume', filt: 'Filtre', a: '(a) Génération', b: '(b) Migration', c: '(c) Agglomération', d: '(d) Élimination'},
+    ja: {laser: 'レーザー', aer: 'エアロゾル', air: '換気', spray: '帯電スプレイ', sprayS: 'スプレイ', mist: '帯電ミスト', mistS: 'ミスト', filt: 'フィルタ', a: '(a) 発生', b: '(b) 移行', c: '(c) 凝集', d: '(d) 除去'},
+    zh: {laser: '激光', aer: '气溶胶', air: '通风', spray: '荷电喷淋', sprayS: '喷淋', mist: '荷电水雾', mistS: '水雾', filt: '过滤器', a: '(a) 产生', b: '(b) 迁移', c: '(c) 团聚', d: '(d) 去除'}
   };
   const AER = '#b0222e', AERL = '#d0444f';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
