@@ -744,6 +744,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .sl li em span{display:inline;color:inherit;font-size:inherit}
 .cloud{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px}
 .cloud .chip{font-size:13.5px;background:var(--tint);border-color:transparent}
+.cloud a.chip{color:var(--ink);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.cloud a.chip:hover{background:color-mix(in srgb,var(--cher) 12%,var(--card));border-color:color-mix(in srgb,var(--cher) 35%,var(--card));color:var(--link)}
+.cloud a.chip:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .mb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
 .mb em{font-style:normal;font-size:13.5px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.sv{grid-template-columns:minmax(0,1fr)}}
@@ -773,52 +776,52 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <div>
         <h3><span lang="en">Reviewer for SCI journals</span><span lang="fr">Relecteur pour des revues SCI</span><span lang="ja">SCI 学術誌の査読</span><span lang="zh-CN">SCI 期刊审稿</span></h3>
         <div class="cloud">
-<span class="chip">Advanced Functional Materials</span>
-<span class="chip">Journal of Hazardous Materials</span>
-<span class="chip">Separation and Purification Technology</span>
-<span class="chip">Fuel</span>
-<span class="chip">Physics of Fluids</span>
-<span class="chip">Journal of Aerosol Science</span>
-<span class="chip">International Journal of Heat and Mass Transfer</span>
-<span class="chip">Building and Environment</span>
-<span class="chip">International Journal of Multiphase Flow</span>
-<span class="chip">Journal of Environmental Chemical Engineering</span>
-<span class="chip">Process Safety and Environmental Protection</span>
-<span class="chip">Powder Technology</span>
-<span class="chip">Particuology</span>
-<span class="chip">Langmuir</span>
-<span class="chip">Journal of Electrostatics</span>
-<span class="chip">Nuclear Engineering and Design</span>
-<span class="chip">Annals of Nuclear Energy</span>
-<span class="chip">Measurement</span>
-<span class="chip">Nuclear Engineering and Technology</span>
-<span class="chip">Nuclear Technology</span>
-<span class="chip">Progress in Nuclear Energy</span>
-<span class="chip">International Journal of Energy Research</span>
-<span class="chip">Energies</span>
-<span class="chip">Journal of Loss Prevention in the Process Industries</span>
-<span class="chip">Journal of Radiation Research and Applied Sciences</span>
-<span class="chip">Materials</span>
-<span class="chip">Journal of Radiological Protection</span>
-<span class="chip">Metals</span>
-<span class="chip">Combustion Science and Technology</span>
-<span class="chip">Asia-Pacific Journal of Chemical Engineering</span>
-<span class="chip">Applied Sciences</span>
-<span class="chip">Science and Technology of Nuclear Installations</span>
-<span class="chip">Micromachines</span>
-<span class="chip">Chemical Engineering Research and Design</span>
-<span class="chip">Processes</span>
-<span class="chip">International Journal of Chemical Engineering</span>
-<span class="chip">Sensors</span>
-<span class="chip">Photonics</span>
-<span class="chip">Nanomaterials</span>
-<span class="chip">Machines</span>
+<a class="chip" href="https://advanced.onlinelibrary.wiley.com/journal/16163028">Advanced Functional Materials</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-hazardous-materials">Journal of Hazardous Materials</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/separation-and-purification-technology">Separation and Purification Technology</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/fuel">Fuel</a>
+<a class="chip" href="https://pubs.aip.org/aip/pof">Physics of Fluids</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-aerosol-science">Journal of Aerosol Science</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/international-journal-of-heat-and-mass-transfer">International Journal of Heat and Mass Transfer</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/building-and-environment">Building and Environment</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/international-journal-of-multiphase-flow">International Journal of Multiphase Flow</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-environmental-chemical-engineering">Journal of Environmental Chemical Engineering</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/process-safety-and-environmental-protection">Process Safety and Environmental Protection</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/powder-technology">Powder Technology</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/particuology">Particuology</a>
+<a class="chip" href="https://pubs.acs.org/journal/langd5">Langmuir</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-electrostatics">Journal of Electrostatics</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/nuclear-engineering-and-design">Nuclear Engineering and Design</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/annals-of-nuclear-energy">Annals of Nuclear Energy</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/measurement">Measurement</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/nuclear-engineering-and-technology">Nuclear Engineering and Technology</a>
+<a class="chip" href="https://www.tandfonline.com/journals/unct20">Nuclear Technology</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/progress-in-nuclear-energy">Progress in Nuclear Energy</a>
+<a class="chip" href="https://onlinelibrary.wiley.com/journal/ijer">International Journal of Energy Research</a>
+<a class="chip" href="https://www.mdpi.com/journal/energies">Energies</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-loss-prevention-in-the-process-industries">Journal of Loss Prevention in the Process Industries</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/journal-of-radiation-research-and-applied-sciences">Journal of Radiation Research and Applied Sciences</a>
+<a class="chip" href="https://www.mdpi.com/journal/materials">Materials</a>
+<a class="chip" href="https://iopscience.iop.org/journal/0952-4746">Journal of Radiological Protection</a>
+<a class="chip" href="https://www.mdpi.com/journal/metals">Metals</a>
+<a class="chip" href="https://www.tandfonline.com/journals/gcst20">Combustion Science and Technology</a>
+<a class="chip" href="https://onlinelibrary.wiley.com/journal/19322143">Asia-Pacific Journal of Chemical Engineering</a>
+<a class="chip" href="https://www.mdpi.com/journal/applsci">Applied Sciences</a>
+<a class="chip" href="https://onlinelibrary.wiley.com/journal/4262">Science and Technology of Nuclear Installations</a>
+<a class="chip" href="https://www.mdpi.com/journal/micromachines">Micromachines</a>
+<a class="chip" href="https://www.sciencedirect.com/journal/chemical-engineering-research-and-design">Chemical Engineering Research and Design</a>
+<a class="chip" href="https://www.mdpi.com/journal/processes">Processes</a>
+<a class="chip" href="https://onlinelibrary.wiley.com/journal/8293">International Journal of Chemical Engineering</a>
+<a class="chip" href="https://www.mdpi.com/journal/sensors">Sensors</a>
+<a class="chip" href="https://www.mdpi.com/journal/photonics">Photonics</a>
+<a class="chip" href="https://www.mdpi.com/journal/nanomaterials">Nanomaterials</a>
+<a class="chip" href="https://www.mdpi.com/journal/machines">Machines</a>
         </div>
         <h3><span lang="en">Reviewer for international conferences</span><span lang="fr">Relecteur pour des conférences internationales</span><span lang="ja">国際会議の査読</span><span lang="zh-CN">国际会议审稿</span></h3>
         <div class="cloud">
-<span class="chip" title="15th International Topical Meeting on Nuclear Reactor Thermal-Hydraulics, Operation, and Safety">NUTHOS-15</span>
-<span class="chip" title="7th International Conference on Computer Science and Application Engineering">CSAE 2023</span>
-<span class="chip" title="10th International &amp; 50th National Conference on Fluid Mechanics and Fluid Power">FMFP</span>
+<a class="chip" href="https://www.ans.org/meetings/view-471/" title="15th International Topical Meeting on Nuclear Reactor Thermal-Hydraulics, Operation, and Safety">NUTHOS-15</a>
+<a class="chip" href="https://dl.acm.org/doi/proceedings/10.1145/3627915" title="7th International Conference on Computer Science and Application Engineering">CSAE 2023</a>
+<a class="chip" href="https://events.iitj.ac.in/fmfp2023/" title="10th International &amp; 50th National Conference on Fluid Mechanics and Fluid Power">FMFP</a>
         </div>
       </div>
     </div>
