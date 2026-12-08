@@ -163,9 +163,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <button type="button" class="play" id="play" aria-pressed="false"><span lang="en">Pause</span><span lang="fr">Pause</span><span lang="ja">一時停止</span><span lang="zh-CN">暂停</span></button>
         </div>
         <figcaption>
-          <span lang="en">Live schematic: aerosol released by laser decontamination (a) is carried by ventilation (b), grows by agglomeration with charged mist (c), and is removed by charged spray droplets and an exhaust filter (d). Dark red: aerosol, white: mist, violet: agglomerated particles. Illustration, not measured data.</span><span lang="fr">Schéma animé : l’aérosol émis par la décontamination laser (a) est transporté par la ventilation (b), grossit par agglomération avec une brume chargée (c), puis est éliminé par les gouttelettes d’une pulvérisation chargée et par un filtre d’extraction (d). Rouge foncé : aérosol ; blanc : brume ; violet : particules agglomérées. Illustration, et non données mesurées.</span>
-          <span lang="ja">レーザー除染で発生したエアロゾル (a) が換気流で運ばれ (b)、帯電ミストとの凝集で粒径が大きくなり (c)、帯電スプレイ液滴と排気フィルタで除去される (d) 様子の模式アニメーション。暗赤色：エアロゾル、白：ミスト、紫：凝集粒子（計測データではありません）。</span>
-          <span lang="zh-CN">示意动画：激光去污产生的气溶胶 (a) 随通风气流迁移 (b)，与荷电水雾发生团聚、粒径增大 (c)，再被荷电喷淋液滴和排气过滤器去除 (d)。暗红色为气溶胶，白色为水雾，紫色为团聚颗粒。仅为示意，并非测量数据。</span>
+          <span lang="en">Live schematic of aerosol behavior: (a) aerosol generation by laser decontamination; (b) migration with the ventilation airflow; (c) agglomeration with charged mist; (d) removal by charged spray droplets and the exhaust filter. Dark red: aerosol, white: mist, violet: agglomerated particles. Illustration, not measured data.</span><span lang="fr">Schéma animé du comportement des aérosols : (a) génération d’aérosol par décontamination laser ; (b) migration avec le flux de ventilation ; (c) agglomération avec une brume chargée ; (d) élimination par les gouttelettes d’une pulvérisation chargée et par le filtre d’extraction. Rouge foncé : aérosol, blanc : brume, violet : particules agglomérées. Illustration, et non données mesurées.</span>
+          <span lang="ja">エアロゾル挙動の模式アニメーション：(a) レーザー除染によるエアロゾルの発生；(b) 換気流による移行；(c) 帯電ミストとの凝集；(d) 帯電スプレイ液滴と排気フィルタによる除去。暗赤色：エアロゾル、白：ミスト、紫：凝集粒子（計測データではありません）。</span>
+          <span lang="zh-CN">气溶胶行为示意动画：(a) 激光去污产生气溶胶；(b) 随通风气流迁移；(c) 与荷电水雾发生团聚；(d) 被荷电喷淋液滴和排气过滤器去除。暗红色为气溶胶，白色为水雾，紫色为团聚颗粒。仅为示意，并非测量数据。</span>
         </figcaption>
       </figure>
     </div>
@@ -1142,7 +1142,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     const wide = W >= 600, zy = g.F + 24;
     label(g.L + g.w * 0.16, zy, wide ? lb.a : '(a)', '#93a3c6', 'center');
     label(g.L + g.w * 0.39, zy, wide ? lb.b : '(b)', '#93a3c6', 'center');
-    label(g.L + g.w * 0.61, zy, wide ? lb.c : '(c)', '#b9a2ff', 'center');
+    label(g.L + g.w * 0.61, zy, wide ? lb.c : '(c)', '#93a3c6', 'center');
     const ld = wide ? lb.d : '(d)', xd = Math.min(g.L + g.w * 0.84, W - 92 - ctx.measureText(ld).width / 2);
     label(xd, zy, ld, '#93a3c6', 'center');
   }
