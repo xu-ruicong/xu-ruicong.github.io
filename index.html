@@ -100,7 +100,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .role{margin:22px 0 0;font-size:17px;color:#dbe4fa;line-height:1.55;text-wrap:pretty}
 .role a{color:#fff;text-decoration-color:rgba(255,255,255,.4)}
 .lead{margin:14px 0 0;color:#a9b7d6;max-width:34em}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.mails{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .mail code{font:500 15px var(--sans);color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:10px;overflow-wrap:anywhere}
 .mail button,.play{font:600 14px var(--sans);min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:none;color:#fff;cursor:pointer}
 .mail button:hover,.play:hover{background:rgba(255,255,255,.08)}
@@ -112,12 +113,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .play{position:absolute;right:10px;bottom:10px;min-height:34px;font-size:13px;background:rgba(7,14,31,.7)}
 .figb figcaption{font-size:13.5px;color:#93a3c6;margin-top:10px;line-height:1.55}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border-top:1px solid rgba(255,255,255,.12)}
-.stats div{padding:20px 16px 26px 0}
+.stats{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));margin-top:clamp(28px,4vw,52px);border-top:1px solid rgba(255,255,255,.12)}
+.stats div{padding:20px 16px 26px 0;grid-column:span 4}
+.stats div:nth-child(n+6){grid-column:span 5;border-top:1px solid rgba(255,255,255,.07)}
 .stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:14px;color:#9fb0d4;margin-top:8px}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "lk"}.stage{height:280px}}
-@media (max-width:600px){.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div{padding:16px 10px 18px 0}.stats span{font-size:13px}.stage{height:250px}}
+@media (max-width:600px){.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;grid-column:auto;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -141,9 +143,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
           <span lang="ja">複雑な原子力環境（特に福島第一原子力発電所の廃炉）における有害エアロゾルの発生と制御、ならびに液体金属冷却高速炉のシビアアクシデント安全を研究しています。</span>
           <span lang="zh-CN">研究复杂核环境下（尤其是福岛核电站退役）中有害气溶胶的产生与控制，以及液态金属快中子反应堆的严重事故安全。</span>
         </p>
-        <div class="mail">
-          <code>xurc ● vis.t.u-tokyo.ac.jp</code>
-          <button type="button" id="copyMail"><span lang="en">Copy email</span><span lang="fr">Copier l’e-mail</span><span lang="ja">メールをコピー</span><span lang="zh-CN">复制邮箱</span></button>
+        <div class="mails">
+          <div class="mail"><code>xurc ● vis.t.u-tokyo.ac.jp</code><button type="button" class="cp" data-d="vis.t.u-tokyo.ac.jp"><span lang="en">Copy</span><span lang="fr">Copier</span><span lang="ja">コピー</span><span lang="zh-CN">复制</span></button></div>
+          <div class="mail"><code>xurc ● g.ecc.u-tokyo.ac.jp</code><button type="button" class="cp" data-d="g.ecc.u-tokyo.ac.jp"><span lang="en">Copy</span><span lang="fr">Copier</span><span lang="ja">コピー</span><span lang="zh-CN">复制</span></button></div>
         </div>
       </div>
       <div class="lkb prof">
@@ -171,7 +173,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       <div><b>41</b><span><span lang="en">SCI journal papers</span><span lang="fr">Articles dans des revues SCI</span><span lang="ja">SCI 論文</span><span lang="zh-CN">SCI 期刊论文</span></span></div>
       <div><b>35</b><span><span lang="en">As first or corresponding author</span><span lang="fr">En premier auteur ou auteur correspondant</span><span lang="ja">筆頭・責任著者</span><span lang="zh-CN">第一/通讯作者</span></span></div>
       <div><b>2</b><span><span lang="en">Books (Springer, Tsinghua UP)</span><span lang="fr">Ouvrages (Springer, Tsinghua UP)</span><span lang="ja">専門書</span><span lang="zh-CN">学术专著</span></span></div>
+      <div><b>4</b><span><span lang="en">Major research projects</span><span lang="fr">Grands projets de recherche</span><span lang="ja">主要プロジェクト</span><span lang="zh-CN">主要科研项目</span></span></div>
       <div><b>13</b><span><span lang="en">Awards and honors</span><span lang="fr">Prix et distinctions</span><span lang="ja">受賞・表彰</span><span lang="zh-CN">奖励与荣誉</span></span></div>
+      <div><b>2</b><span><span lang="en">Guest editorships</span><span lang="fr">Fonctions d’éditeur invité</span><span lang="ja">ゲストエディター</span><span lang="zh-CN">期刊客座编辑</span></span></div>
+      <div><b>1</b><span><span lang="en">International grant reviewer</span><span lang="fr">Évaluateur international de projets</span><span lang="ja">国際研究費審査</span><span lang="zh-CN">国际基金项目评审</span></span></div>
+      <div><b>3</b><span><span lang="en">Session chairs</span><span lang="fr">Présidences de session</span><span lang="ja">座長</span><span lang="zh-CN">分会场主席</span></span></div>
       <div><b>40+</b><span><span lang="en">Journals reviewed for</span><span lang="fr">Revues pour lesquelles je suis relecteur</span><span lang="ja">査読担当誌</span><span lang="zh-CN">审稿期刊</span></span></div>
     </div>
   </div>
@@ -785,7 +791,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .ct{background:var(--night);color:#e8eeff}
 .ctg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px)}
 .ct h2{font-size:clamp(30px,4vw,44px);color:#fff}
-.big{font:600 clamp(22px,2.8vw,32px) var(--disp);color:#fff;margin:18px 0 6px;overflow-wrap:anywhere}
+.big{font:600 clamp(22px,2.8vw,32px)/1.4 var(--disp);color:#fff;margin:18px 0 6px;overflow-wrap:anywhere}
 .ct .note{color:#93a3c6;font-size:14.5px;margin:0}
 .adr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .adr div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.03)}
@@ -801,7 +807,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     <div class="ctg">
       <div>
         <h2><span lang="en">Contact</span><span lang="fr">Contact</span><span lang="ja">連絡先</span><span lang="zh-CN">联系方式</span></h2>
-        <p class="big">xurc ● vis.t.u-tokyo.ac.jp</p>
+        <p class="big">xurc ● vis.t.u-tokyo.ac.jp<br>xurc ● g.ecc.u-tokyo.ac.jp</p>
         <p class="note"><span lang="en">Please replace ● with @.</span><span lang="fr">Veuillez remplacer ● par @.</span><span lang="ja">● を @ に置き換えてください。</span><span lang="zh-CN">请将 ● 替换为 @。</span></p>
       </div>
       <div class="adr">
@@ -854,12 +860,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   }
 
   /* email copy */
-  const copyBtn = document.getElementById('copyMail');
-  copyBtn.addEventListener('click', async () => {
-    const addr = ['xurc', 'vis.t.u-tokyo.ac.jp'].join('@');
-    try { await navigator.clipboard.writeText(addr); copyBtn.style.borderColor = '#6cc6ff'; }
-    catch (e) { copyBtn.style.borderColor = '#ff4b5c'; }
-  });
+  document.querySelectorAll('.mail .cp').forEach(btn => btn.addEventListener('click', async () => {
+    const addr = ['xurc', btn.dataset.d].join('@');
+    try { await navigator.clipboard.writeText(addr); btn.style.borderColor = '#6cc6ff'; }
+    catch (e) { btn.style.borderColor = '#ff4b5c'; }
+  }));
 
   /* call-for-papers countdown (local dates) */
   function updateDue() {
