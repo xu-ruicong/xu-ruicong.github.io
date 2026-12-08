@@ -109,6 +109,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .prof a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#e8eeff;text-decoration:none;font-size:14px;font-weight:500}
 .prof a:hover{border-color:var(--glow);color:#fff}
 .prof i{width:9px;height:9px;border-radius:50%;background:var(--c,#6cc6ff);font-style:normal}
+.simtabs{display:inline-flex;flex-wrap:wrap;gap:4px;margin-bottom:10px;padding:4px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.03);max-width:100%}
+.simtabs button{font:600 13.5px var(--sans);color:#aebbd8;background:none;border:0;border-radius:8px;min-height:34px;padding:0 13px;cursor:pointer}
+.simtabs button:hover{color:#fff}
+.simtabs button[aria-selected=true]{background:#fff;color:var(--night)}
 .stage{position:relative;height:clamp(300px,40vw,520px);border-radius:18px;overflow:hidden;border:1px solid rgba(140,180,255,.22);background:#081124;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 30px 80px -40px rgba(59,109,255,.55)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .play{position:absolute;right:10px;bottom:10px;min-height:34px;font-size:13px;background:rgba(7,14,31,.7)}
@@ -119,7 +123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:14px;color:#9fb0d4;margin-top:8px}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "lk"}.stage{height:280px}}
-@media (max-width:600px){.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
+@media (max-width:600px){.simtabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.simtabs button{font-size:12.5px;line-height:1.25;padding:5px 8px}.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
 </style>
 <section class="hero">
   <div class="wrap">
@@ -158,14 +162,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <a href="https://loop.frontiersin.org/people/1633442/overview" style="--c:#ff6b6b"><i></i>Frontiers Loop</a>
       </div>
       <figure class="figb">
+        <div class="simtabs" role="tablist" aria-label="Animated schematics">
+          <button type="button" role="tab" data-s="aer" aria-selected="true"><span lang="en">Aerosol control</span><span lang="fr">Maîtrise des aérosols</span><span lang="ja">エアロゾル制御</span><span lang="zh-CN">气溶胶防控</span></button>
+          <button type="button" role="tab" data-s="cda" aria-selected="false"><span lang="en">SFR severe accident</span><span lang="fr">Accident grave en RNR‑Na</span><span lang="ja">高速炉シビアアクシデント</span><span lang="zh-CN">钠冷快堆严重事故</span></button>
+        </div>
         <div class="stage">
           <canvas id="sim" role="img" aria-label="Animated schematic: a laser releases aerosol particles from a surface, ventilation airflow carries them across a room, charged mist agglomerates with them, and falling spray droplets and an exhaust filter capture them."></canvas>
+          <canvas id="cda" hidden role="img" aria-label="Animated schematic of a core disruptive accident in a sodium-cooled fast reactor: eutectic melt from the B4C control rods relocates downward, the molten core pool sloshes, a molten jet breaks up in the sodium plenum, and the fragments form a debris bed on the core catcher that levels out as the coolant boils and then reacts with the catcher plate."></canvas>
           <button type="button" class="play" id="play" aria-pressed="false"><span lang="en">Pause</span><span lang="fr">Pause</span><span lang="ja">一時停止</span><span lang="zh-CN">暂停</span></button>
         </div>
         <figcaption>
-          <span lang="en">Live schematic of aerosol behavior: (a) aerosol generation by laser decontamination; (b) migration with the ventilation airflow; (c) agglomeration with charged mist; (d) removal by charged spray droplets and the exhaust filter. Dark red: aerosol, white: mist, violet: agglomerated particles. Illustration, not measured data.</span><span lang="fr">Schéma animé du comportement des aérosols : (a) génération d’aérosol par décontamination laser ; (b) migration avec le flux de ventilation ; (c) agglomération avec une brume chargée ; (d) élimination par les gouttelettes d’une pulvérisation chargée et par le filtre d’extraction. Rouge foncé : aérosol, blanc : brume, violet : particules agglomérées. Illustration, et non données mesurées.</span>
-          <span lang="ja">エアロゾル挙動の模式アニメーション：(a) レーザー除染によるエアロゾルの発生；(b) 換気流による移行；(c) 帯電ミストとの凝集；(d) 帯電スプレイ液滴と排気フィルタによる除去。暗赤色：エアロゾル、白：ミスト、紫：凝集粒子（計測データではありません）。</span>
-          <span lang="zh-CN">气溶胶行为示意动画：(a) 激光去污产生气溶胶；(b) 随通风气流迁移；(c) 与荷电水雾发生团聚；(d) 被荷电喷淋液滴和排气过滤器去除。暗红色为气溶胶，白色为水雾，紫色为团聚颗粒。仅为示意，并非测量数据。</span>
+          <div data-cap="aer"><span lang="en">Live schematic of aerosol behavior within my research interest: (a) aerosol generation by laser decontamination; (b) migration with the ventilation airflow; (c) agglomeration with charged mist; (d) removal by charged spray droplets and the exhaust filter. Dark red: aerosol, white: mist, violet: agglomerated particles.</span><span lang="fr">Schéma animé du comportement des aérosols étudié dans mes recherches : (a) génération d’aérosol par décontamination laser ; (b) migration avec le flux de ventilation ; (c) agglomération avec une brume chargée ; (d) élimination par les gouttelettes d’une pulvérisation chargée et par le filtre d’extraction. Rouge foncé : aérosol, blanc : brume, violet : particules agglomérées.</span><span lang="ja">研究対象とするエアロゾル挙動の模式アニメーション：(a) レーザー除染によるエアロゾルの発生；(b) 換気流による移行；(c) 帯電ミストとの凝集；(d) 帯電スプレイ液滴と排気フィルタによる除去。暗赤色：エアロゾル、白：ミスト、紫：凝集粒子。</span><span lang="zh-CN">本人研究关注的气溶胶行为示意动画：(a) 激光去污产生气溶胶；(b) 随通风气流迁移；(c) 与荷电水雾发生团聚；(d) 被荷电喷淋液滴和排气过滤器去除。暗红色为气溶胶，白色为水雾，紫色为团聚颗粒。</span></div>
+          <div data-cap="cda" hidden><span lang="en">Live schematic of a core disruptive accident (CDA) in a sodium-cooled fast reactor within my research interest: (a) eutectic reaction between B<sub>4</sub>C control rods and stainless steel, with the eutectic melt relocating downward; (b) core melting into a molten pool and the sloshing of this pool; (c) breakup of the molten jet discharged into the sodium plenum; (d) debris bed formation on the core catcher; (e) debris bed self-leveling driven by coolant boiling; (f) eutectic reaction between the hot debris and the stainless-steel core catcher, which attacks the structure below its melting point. Orange: molten fuel, gold: eutectic melt, brown: solidified debris, white: vapor bubbles.</span><span lang="fr">Schéma animé d’un accident de dislocation du cœur (CDA) dans un réacteur rapide refroidi au sodium, étudié dans mes recherches : (a) réaction eutectique entre les barres de commande en B<sub>4</sub>C et l’acier inoxydable, avec relocalisation vers le bas du mélange eutectique ; (b) fusion du cœur en un bain fondu, puis ballottement de ce bain ; (c) fragmentation du jet de matériaux fondus déversé dans le plénum de sodium ; (d) formation du lit de débris sur le récupérateur ; (e) auto-nivellement du lit de débris sous l’effet de l’ébullition du caloporteur ; (f) réaction eutectique entre les débris chauds et le récupérateur en acier inoxydable, qui attaque la structure en dessous de son point de fusion. Orange : combustible fondu, or : mélange eutectique, brun : débris solidifiés, blanc : bulles de vapeur.</span><span lang="ja">研究対象とするナトリウム冷却高速炉の炉心崩壊事故（CDA）の模式アニメーション：(a) B<sub>4</sub>C 制御棒とステンレス鋼の共晶反応と共晶融体の下方移行；(b) 炉心の溶融による溶融プールの形成とスロッシング；(c) ナトリウムプレナムへ流出した溶融ジェットのブレークアップ；(d) コアキャッチャ上でのデブリベッド形成；(e) 冷却材沸騰によるデブリベッドのセルフレベリング；(f) 高温デブリとステンレス鋼製コアキャッチャの共晶反応（融点より低い温度で構造材を侵食）。橙：溶融燃料、金：共晶融体、茶：固化デブリ、白：蒸気泡。</span><span lang="zh-CN">本人研究关注的钠冷快堆堆芯解体事故（CDA）示意动画：(a) B<sub>4</sub>C 控制棒与不锈钢发生共晶反应，共晶熔融物向下迁移；(b) 堆芯熔化形成熔池，熔池发生晃动；(c) 熔融物排入钠腔室后的射流碎化；(d) 堆芯捕集器上的碎片床形成；(e) 冷却剂沸腾驱动的碎片床自流平；(f) 高温碎片与不锈钢堆芯捕集器发生共晶反应，在低于熔点的温度下侵蚀结构材料。橙色为熔融燃料，金色为共晶熔融物，棕色为凝固碎片，白色为蒸汽泡。</span></div>
         </figcaption>
       </figure>
     </div>
@@ -419,6 +427,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .pc p{margin:0;font-size:14.5px;color:#b6c3e0}
 .pc p+p{margin-top:6px}
 .pc em{font-style:normal;color:#7f91b8;font-size:13px;display:block}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-content:start}
+.exc{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 20px}
+.exc svg{flex:0 0 46px;width:46px;height:46px}
+.exc h4{margin:0 0 6px;font:600 16px/1.4 var(--sans);color:#fff}
+.exc p{margin:0;font-size:14.5px;color:#b6c3e0}
 @media (max-width:900px){.line{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec rs" id="research">
@@ -459,6 +472,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <article class="pc"><time>2025 – 2026</time><h4><span lang="en">Study on B4C eutectic melting and relocation behavior</span><span lang="fr">Étude de la fusion eutectique du B4C et de son comportement de relocalisation</span><span lang="ja">B4C 共晶溶融および再移行挙動の研究</span><span lang="zh-CN">B4C 共晶熔融及再迁移行为研究</span></h4><p><em><span lang="en">Funding</span><span lang="fr">Financement</span><span lang="ja">資金</span><span lang="zh-CN">资助</span></em><span lang="en">METI and JAEA: Fast reactor infrastructure technology development project</span><span lang="fr">METI et JAEA : projet de développement des technologies de base des réacteurs rapides</span><span lang="ja">経済産業省・JAEA：高速炉基盤技術開発事業</span><span lang="zh-CN">日本经济产业省和日本原子能研究开发机构：快堆基础设施技术开发项目</span></p><p><em><span lang="en">Partners</span><span lang="fr">Partenaires</span><span lang="ja">共同研究先</span><span lang="zh-CN">合作单位</span></em><span lang="en">Politecnico di Milano; Bangor University</span><span lang="fr">Politecnico di Milano ; Université de Bangor</span><span lang="ja">ミラノ工科大学、バンガー大学</span><span lang="zh-CN">意大利米兰理工大学；英国班戈大学</span></p></article>
 <article class="pc"><time>2019 – 2021</time><h4><span lang="en">Mechanisms of particle-bed-related phenomena in severe accidents of fast reactors</span><span lang="fr">Mécanismes des phénomènes liés aux lits de particules lors des accidents graves de réacteurs rapides</span><span lang="ja">高速炉シビアアクシデントにおける粒子層関連現象のメカニズム研究</span><span lang="zh-CN">快堆严重事故中颗粒床相关现象机理研究</span></h4><p><em><span lang="en">Funding</span><span lang="fr">Financement</span><span lang="ja">資金</span><span lang="zh-CN">资助</span></em><span lang="en">Guangdong Provincial Department of Science and Technology: Guangdong Science and Technology Program</span><span lang="fr">Département des sciences et technologies de la province du Guangdong : programme scientifique et technologique du Guangdong</span><span lang="ja">広東省科学技術庁：広東省科学技術計画</span><span lang="zh-CN">广东省科学技术厅：广东省科技计划项目</span></p></article>
 <article class="pc"><time>2018 – 2020</time><h4><span lang="en">Debris bed formation mechanism under decay-heat conditions in core disruptive accidents of sodium-cooled fast reactors</span><span lang="fr">Mécanisme de formation des lits de débris sous puissance résiduelle lors des accidents de dislocation du cœur des réacteurs rapides refroidis au sodium</span><span lang="ja">崩壊熱を考慮したナトリウム冷却高速炉の炉心崩壊事故におけるデブリベッド形成メカニズム</span><span lang="zh-CN">钠冷快堆堆芯解体事故中考虑核衰变热条件的碎片床形成机理研究</span></h4><p><em><span lang="en">Funding</span><span lang="fr">Financement</span><span lang="ja">資金</span><span lang="zh-CN">资助</span></em><span lang="en">Guangzhou Science and Technology Program</span><span lang="fr">Programme scientifique et technologique de Guangzhou</span><span lang="ja">広州市科学技術計画</span><span lang="zh-CN">广州市科技计划项目</span></p></article>
+      </div>
+    </div>
+    <div class="line">
+      <div>
+        <h3><span lang="en">Other ongoing directions</span><span lang="fr">Autres axes en cours</span><span lang="ja">その他の取り組み</span><span lang="zh-CN">其他在研方向</span></h3>
+        <p class="ld"><span lang="en">Newer topics I am developing alongside the two main lines.</span><span lang="fr">Sujets plus récents que je développe en parallèle des deux axes principaux.</span><span lang="ja">二つの主テーマと並行して進めている新しいテーマ。</span><span lang="zh-CN">在两条主线之外正在拓展的新方向。</span></p>
+      </div>
+      <div class="ex">
+        <article class="exc"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="12" fill="rgba(108,198,255,.10)" stroke="rgba(108,198,255,.35)"/><g stroke="#6cc6ff" stroke-width="1.3" fill="none"><path d="M12 15l11 8M12 31l11-8M23 23l11-8M23 23l11 8M12 15l11-6M12 31l11 6"/></g><g fill="#6cc6ff"><circle cx="12" cy="15" r="3"/><circle cx="12" cy="31" r="3"/><circle cx="23" cy="23" r="3.4"/><circle cx="23" cy="9" r="2.4"/><circle cx="23" cy="37" r="2.4"/></g><g fill="#c0303b"><circle cx="34" cy="15" r="2.6"/><circle cx="34" cy="31" r="2.6"/><circle cx="38" cy="23" r="1.8"/></g></svg><div><h4><span lang="en">AI for aerosol prediction</span><span lang="fr">IA pour la prédiction des aérosols</span><span lang="ja">AI によるエアロゾル予測</span><span lang="zh-CN">AI + 气溶胶预测</span></h4><p><span lang="en">Combining AI with physical models to forecast aerosol behavior and support control decisions.</span><span lang="fr">Associer l’IA et les modèles physiques pour prévoir le comportement des aérosols et éclairer les décisions de maîtrise.</span><span lang="ja">AI と物理モデルを組み合わせ、エアロゾル挙動を予測して制御の判断を支援します。</span><span lang="zh-CN">结合 AI 与物理模型预测气溶胶行为，为防控决策提供支持。</span></p></div></article>
+        <article class="exc"><svg viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="12" fill="rgba(255,122,60,.10)" stroke="rgba(255,122,60,.35)"/><ellipse cx="23" cy="23" rx="15" ry="7" fill="none" stroke="#ff9a5c" stroke-width="2.2"/><ellipse cx="23" cy="23" rx="7" ry="2.6" fill="none" stroke="#ff9a5c" stroke-width="1.4"/><path d="M8 23c0-9 6.7-15 15-15s15 6 15 15" fill="none" stroke="rgba(255,190,140,.55)" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="23" cy="23" r="1.8" fill="#ffd2b0"/></svg><div><h4><span lang="en">Fusion engineering</span><span lang="fr">Ingénierie de la fusion</span><span lang="ja">核融合工学</span><span lang="zh-CN">聚变工程</span></h4><p><span lang="en">Extending thermal-hydraulics and aerosol know-how to fusion reactor blankets and plasma-facing walls.</span><span lang="fr">Transposer l’expertise en thermohydraulique et en aérosols aux couvertures et aux parois face au plasma des réacteurs de fusion.</span><span lang="ja">熱流動とエアロゾルの知見を、核融合炉のブランケットやプラズマ対向壁へ展開しています。</span><span lang="zh-CN">将热工水力与气溶胶研究经验拓展至聚变堆包层与面向等离子体部件。</span></p></div></article>
       </div>
     </div>
   </div>
@@ -1152,7 +1175,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   simObserver.observe(cv);
   const seen = new IntersectionObserver(es => { visible = es[0].isIntersecting && !document.hidden; kick(); });
   seen.observe(cv);
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden && !cv.hidden; kick(); });
   function setPlay() {
     playBtn.setAttribute('aria-pressed', String(paused));
     playBtn.innerHTML = paused ? '<span lang="en">Play</span><span lang="fr">Lecture</span><span lang="ja">再生</span><span lang="zh-CN">播放</span>' : '<span lang="en">Pause</span><span lang="fr">Pause</span><span lang="ja">一時停止</span><span lang="zh-CN">暂停</span>';
@@ -1160,6 +1183,343 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   playBtn.addEventListener('click', () => { paused = !paused; setPlay(); kick(); });
   langBtns.forEach(b => b.addEventListener('click', () => render()));
   setPlay();
+
+  /* SFR core disruptive accident schematic */
+  {
+    const cv2 = document.getElementById('cda'), c2 = cv2.getContext('2d');
+    const L2 = {
+      en: {h: 'CDA progression', a: 'B₄C–steel eutectic reaction', b: 'Molten pool sloshing', c: 'Jet breakup', d: 'Debris bed formation', e: 'Debris bed self-leveling', f: 'Debris–catcher eutectic', as: 'B₄C eutectic', bs: 'Sloshing', cs: 'Jet breakup', ds: 'Bed formation', es: 'Self-leveling', fs: 'Catcher eutectic', na: 'Sodium', cc: 'Core catcher'},
+      fr: {h: 'Déroulement du CDA', a: 'Eutectique B₄C–acier', b: 'Ballottement du bain', c: 'Fragmentation du jet', d: 'Formation du lit', e: 'Auto-nivellement', f: 'Eutectique débris–structure', as: 'Eutectique B₄C', bs: 'Ballottement', cs: 'Fragmentation', ds: 'Formation', es: 'Nivellement', fs: 'Eutectique débris', na: 'Sodium', cc: 'Récupérateur'},
+      ja: {h: 'CDA の進展', a: 'B₄C–鋼の共晶反応', b: '溶融プールのスロッシング', c: 'ジェットブレークアップ', d: 'デブリベッド形成', e: 'セルフレベリング', f: 'デブリ–構造材の共晶反応', as: '制御棒の共晶', bs: 'スロッシング', cs: 'ジェット分裂', ds: 'ベッド形成', es: 'セルフレベリング', fs: '構造材との共晶', na: 'ナトリウム', cc: 'コアキャッチャ'},
+      zh: {h: 'CDA 事故进程', a: 'B₄C–钢共晶反应', b: '熔池晃动', c: '射流碎化', d: '碎片床形成', e: '碎片床自流平', f: '碎片床–捕集器共晶反应', as: '控制棒共晶', bs: '熔池晃动', cs: '射流碎化', ds: '碎片床形成', es: '自流平', fs: '捕集器共晶', na: '钠池', cc: '堆芯捕集器'}
+    };
+    const TC = 1880, ST = [0, 330, 700, 960, 1260, 1540, 1840];
+    let W2 = 0, H2 = 0, V = null, t2 = 0, frags = [], bubs = [], drips = [], hm = [], spk = [], crAcc = [0, 0], fAcc = 0, dep0 = 0, raf2 = 0, vis2 = false;
+    const ss = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const mix = (p, q, f) => 'rgb(' + p.map((v, i) => Math.round(v + (q[i] - v) * f)).join(',') + ')';
+    function reset2() {
+      t2 = 0; frags = []; bubs = []; drips = []; crAcc = [0, 0]; fAcc = 0; dep0 = 0;
+      hm = new Array(V.N).fill(0);
+      spk = []; for (let i = 0; i < 150; i++) spk.push({u: Math.random(), v: 0.08 + Math.random() * 0.84, ph: Math.random() * 6.28});
+    }
+    function lay2() {
+      const r = cv2.getBoundingClientRect(); W2 = r.width; H2 = r.height;
+      if (!W2 || !H2) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv2.width = Math.round(W2 * dpr); cv2.height = Math.round(H2 * dpr); c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const narrow = W2 < 560;
+      const pw = narrow ? Math.max(108, W2 * 0.33) : Math.min(240, W2 * 0.36);
+      const y0 = 12, y1 = H2 - 12, vh = y1 - y0, area = W2 - pw - 14;
+      const vw = Math.min(area - 14, vh * 0.86);
+      const x0 = 10 + (area - vw) / 2, x1 = x0 + vw, cx = (x0 + x1) / 2;
+      V = {x0, x1, y0, y1, vh, vw, cx, pw, px: W2 - pw - 2, narrow, k: Math.max(0.55, vh / 440),
+        roof: y0 + vh * 0.045, na: y0 + vh * 0.085, c0: y0 + vh * 0.29, c1: y0 + vh * 0.49, sp: y0 + vh * 0.5,
+        cl: cx - vw * 0.34, cr: cx + vw * 0.34, cat: y1 - vh * 0.12, ka: cx - vw * 0.31, kb: cx + vw * 0.31, rb: vw * 0.2, n: 11, crI: [2, 8], N: 72};
+      V.sw = (V.cr - V.cl) / V.n; V.dx = (V.kb - V.ka) / V.N; V.jw = Math.max(3, vw * 0.02);
+      V.yb = V.sp + (V.cat - V.sp) * 0.36; V.pt = Math.max(6, vh * 0.03);
+      V.tm = []; for (let i = 0; i < V.n; i++) V.tm.push(ST[1] + 10 + 110 * Math.abs(i - (V.n - 1) / 2) / ((V.n - 1) / 2) + Math.random() * 18);
+      V.nz = []; let z = Math.random(); for (let i = 0; i < V.N; i++) { z += (Math.random() - 0.5) * 0.55; z = Math.min(1, Math.max(0, z)); V.nz.push(z); }
+      reset2();
+      const pre = reduce ? 1720 : 0;
+      for (let i = 0; i < pre; i++) tick2();
+    }
+    /* stages may overlap: debris bed formation (d) starts as soon as the first fragments land, while the jet (c) is still breaking up */
+    const active = tt => [0, 1, 2, 3, 4, 5].map(i => i === 5 ? tt >= ST[5] : i === 3 ? (tt >= ST[3] || (dep0 > 0 && tt >= dep0)) && tt < ST[4] : tt >= ST[i] && tt < ST[i + 1]);
+    const stageStart = i => i === 3 && dep0 > 0 ? Math.min(dep0, ST[3]) : ST[i];
+    function bubble(x, y, s) { const k = V.k; bubs.push({x, y, r: (1.1 + Math.random() * (s || 1.8)) * k, vy: -(0.5 + Math.random() * 0.6) * k, ph: Math.random() * 6.28, age: 0}); }
+    function tick2() {
+      if (!V) return;
+      t2++; if (t2 >= TC) reset2();
+      const v = V, k = v.k, tt = t2;
+      /* (a) eutectic melt forms in the B4C rods and relocates downward */
+      if (tt > 30 && tt < ST[1] - 20) for (let ci = 0; ci < 2; ci++) if (Math.random() < 0.24) {
+        const xc = v.cl + v.sw * (v.crI[ci] + 0.5);
+        drips.push({x: xc + (Math.random() - 0.5) * v.sw * 0.4, y: v.c0 + (v.c1 - v.c0) * (0.06 + Math.random() * 0.6), vy: 0.05 * k, ci});
+      }
+      for (const d of drips) { d.vy += 0.018 * k; d.y += d.vy; if (d.y >= v.c1 - 2 - crAcc[d.ci]) { d.gone = 1; crAcc[d.ci] = Math.min((v.c1 - v.c0) * 0.32, crAcc[d.ci] + 0.15 * k); } }
+      drips = drips.filter(d => !d.gone);
+      /* (c) molten jet: penetration, breakup and fragments */
+      const j0 = ST[2] + 20, head = v.c1 + (tt - j0) * 2.2 * k, jtop = v.c1 + Math.max(0, tt - (ST[3] - 50)) * 3 * k;
+      if (tt >= j0 && tt < ST[3] && head >= v.yb && jtop < v.yb) {
+        fAcc += 3.8;
+        while (fAcc >= 1) {
+          fAcc -= 1;
+          frags.push({x: v.cx + (Math.random() - 0.5) * v.jw * 3, y: v.yb + Math.random() * 6 * k, vx: (Math.random() - 0.5) * 1.7 * k, vy: (0.7 + Math.random() * 0.8) * k, r: (1.4 + Math.random() * 1.6) * k, age: 0});
+        }
+        if (Math.random() < 0.7) bubble(v.cx + (Math.random() < 0.5 ? -1 : 1) * (v.jw + Math.random() * 5 * k), v.c1 + 8 + Math.random() * (v.yb - v.c1));
+      }
+      const spread = dep0 ? ss(dep0 + 10, dep0 + 90, tt) : 0;
+      for (const f of frags) {
+        f.age++;
+        f.vy += 0.03 * k; f.vy *= 0.982; f.vx *= 0.975;
+        if (f.y > v.yb) f.vx += Math.sign(f.x - v.cx) * 0.014 * k * spread * Math.random();
+        f.x += f.vx; f.y += f.vy;
+        if (f.age < 50 && Math.random() < 0.015) bubble(f.x, f.y, 1.2);
+        if (f.x < v.x0 + 6) { f.x = v.x0 + 6; f.vx = Math.abs(f.vx) * 0.3; }
+        if (f.x > v.x1 - 6) { f.x = v.x1 - 6; f.vx = -Math.abs(f.vx) * 0.3; }
+        const i = Math.min(v.N - 1, Math.max(0, Math.floor((f.x - v.ka) / v.dx)));
+        if (f.y >= v.cat - hm[i] - f.r * 0.4) { hm[i] += Math.PI * f.r * f.r * 0.55 / v.dx; f.gone = 1; if (!dep0) dep0 = tt; }
+      }
+      frags = frags.filter(f => !f.gone);
+      /* debris bed: repose limit, then self-leveling as boiling fluidizes the bed */
+      const slope = 0.6 - 0.57 * ss(ST[4] + 10, ST[4] + 250, tt), smax = slope * v.dx, it = tt > ST[4] ? 4 : 2;
+      for (let n = 0; n < it; n++) {
+        for (let i = 0; i < v.N - 1; i++) { const d = hm[i] - hm[i + 1]; if (d > smax) { const m = (d - smax) * 0.3; hm[i] -= m; hm[i + 1] += m; } }
+        for (let i = v.N - 1; i > 0; i--) { const d = hm[i] - hm[i - 1]; if (d > smax) { const m = (d - smax) * 0.3; hm[i] -= m; hm[i - 1] += m; } }
+      }
+      /* boiling from the hot bed */
+      let hmax = 0; for (const h of hm) if (h > hmax) hmax = h;
+      if (hmax > 3) {
+        const rate = tt > ST[4] && tt < ST[5] ? 1.1 : tt >= ST[5] && tt < TC - 30 ? 0.6 : dep0 && tt > dep0 + 40 ? 0.4 : 0;
+        let b = rate; while (b > 0) { if (Math.random() < b) { const i = Math.floor(Math.random() * v.N); if (Math.random() < hm[i] / hmax) bubble(v.ka + (i + Math.random()) * v.dx, v.cat - hm[i] - 1); } b -= 1; }
+      }
+      for (const b of bubs) { b.age++; b.vy -= 0.004 * k; b.y += b.vy; b.x += Math.sin(b.age * 0.15 + b.ph) * 0.3 * k; if (b.y < v.sp + 3 || b.age > 260) b.gone = 1; }
+      bubs = bubs.filter(b => !b.gone);
+    }
+    function lbl2(x, y, s, col, align) {
+      c2.textAlign = align || 'left'; c2.lineWidth = 4; c2.strokeStyle = '#081124'; c2.strokeText(s, x, y); c2.fillStyle = col; c2.fillText(s, x, y);
+    }
+    function vpath(v) {
+      c2.beginPath(); c2.moveTo(v.x0, v.roof); c2.lineTo(v.x0, v.y1 - v.rb); c2.quadraticCurveTo(v.x0, v.y1, v.x0 + v.rb, v.y1);
+      c2.lineTo(v.x1 - v.rb, v.y1); c2.quadraticCurveTo(v.x1, v.y1, v.x1, v.y1 - v.rb); c2.lineTo(v.x1, v.roof);
+    }
+    function draw2() {
+      if (!V || !W2) return;
+      const v = V, k = v.k, tt = t2, act = active(tt), lb = L2[root.getAttribute('data-l')] || L2.en;
+      const font = getComputedStyle(document.body).fontFamily;
+      c2.clearRect(0, 0, W2, H2);
+      c2.fillStyle = '#081124'; c2.fillRect(0, 0, W2, H2);
+      c2.strokeStyle = 'rgba(120,160,255,0.06)'; c2.lineWidth = 1; c2.beginPath();
+      for (let x = 0; x < W2; x += 24) { c2.moveTo(x + 0.5, 0); c2.lineTo(x + 0.5, H2); }
+      for (let y = 0; y < H2; y += 24) { c2.moveTo(0, y + 0.5); c2.lineTo(W2, y + 0.5); }
+      c2.stroke();
+      /* sodium pool */
+      c2.save(); vpath(v); c2.closePath(); c2.clip();
+      const gNa = c2.createLinearGradient(0, v.na, 0, v.y1); gNa.addColorStop(0, 'rgba(50,100,220,0.10)'); gNa.addColorStop(1, 'rgba(50,100,220,0.24)');
+      c2.fillStyle = gNa; c2.fillRect(v.x0, v.na, v.vw, v.y1 - v.na);
+      c2.strokeStyle = 'rgba(108,198,255,0.45)'; c2.lineWidth = 1.2; c2.beginPath();
+      for (let x = v.x0; x <= v.x1; x += 4) { const y = v.na + Math.sin(x * 0.07 + tt * 0.05) * 1.2; if (x === v.x0) c2.moveTo(x, y); else c2.lineTo(x, y); }
+      c2.stroke();
+      /* intact core: fuel subassemblies and B4C control rods */
+      const heat = ss(0, ST[1] + 60, tt), ef = ss(ST[5] + 10, ST[6] - 30, tt);
+      if (tt < ST[1] + 260) {
+        for (let i = 0; i < v.n; i++) {
+          const x = v.cl + i * v.sw, top = v.c0 + (v.c1 - v.c0) * ss(v.tm[i], v.tm[i] + 75, tt);
+          if (top >= v.c1 - 0.5) continue;
+          c2.save(); c2.beginPath(); c2.rect(x, top, v.sw, v.c1 - top + 1); c2.clip();
+          const n = v.crI.indexOf(i);
+          if (n < 0) {
+            c2.fillStyle = mix([36, 54, 95], [214, 84, 42], heat * 0.85); c2.fillRect(x + 0.8, v.c0, v.sw - 1.6, v.c1 - v.c0);
+            c2.strokeStyle = 'rgba(200,215,245,0.35)'; c2.lineWidth = 1; c2.strokeRect(x + 0.8, v.c0, v.sw - 1.6, v.c1 - v.c0);
+          } else {
+            const w = v.sw - 1.6, ph = (v.c1 - v.c0) * 0.68 / 6, sh = 1 - 0.45 * heat;
+            c2.fillStyle = '#0d1830'; c2.fillRect(x + 0.8, v.c0, w, v.c1 - v.c0);
+            for (let p = 0; p < 6; p++) { c2.fillStyle = '#3d4660'; c2.fillRect(x + 0.8 + w * (1 - sh) / 2 + 1.5, v.c0 + 2 + p * ph, w * sh - 3, ph - 2); }
+            c2.fillStyle = '#ffcf5a'; c2.fillRect(x + 2, v.c1 - 1 - crAcc[n], w - 2.4, crAcc[n]);
+            c2.strokeStyle = '#c9d6f5'; c2.lineWidth = 1.2; c2.strokeRect(x + 0.8, v.c0, w, v.c1 - v.c0);
+          }
+          c2.restore();
+          if (top > v.c0 + 0.5) { c2.fillStyle = '#ffb35c'; c2.fillRect(x + 0.8, top - 1, v.sw - 1.6, 2.2); }
+        }
+        c2.fillStyle = '#ffcf5a';
+        for (const d of drips) { c2.beginPath(); c2.arc(d.x, d.y, 1.5 * k + 0.4, 0, 6.283); c2.fill(); }
+      }
+      /* (b) molten pool with sloshing */
+      let sy = null;
+      if (tt >= ST[1]) {
+        const lf = 0.72 * ss(ST[1] + 15, ST[1] + 175, tt) - 0.3 * ss(ST[2] + 20, ST[3] - 20, tt);
+        const base = v.c1 - (v.c1 - v.c0) * lf, ts = tt - (ST[1] + 180);
+        const amp = ts > 0 ? (v.c1 - v.c0) * 0.36 * Math.exp(-ts / 240) * Math.cos(2 * Math.PI * ts / 110) : 0;
+        const half = (v.cr - v.cl) / 2;
+        sy = x => Math.min(v.c1 + 1, Math.max(v.c0 - (v.c1 - v.c0) * 0.22, base - amp * Math.cos(Math.PI * (x - v.cx) / half) + Math.sin(x * 0.09 + tt * 0.13) * 1.2 * k));
+        c2.beginPath(); c2.moveTo(v.cl, v.c1);
+        for (let x = v.cl; x <= v.cr + 0.1; x += 3) c2.lineTo(x, sy(x));
+        c2.lineTo(v.cr, v.c1); c2.closePath();
+        const gP = c2.createLinearGradient(0, v.c0 - 20, 0, v.c1); gP.addColorStop(0, '#ffb35c'); gP.addColorStop(1, '#c8391c');
+        c2.fillStyle = gP; c2.fill();
+        c2.strokeStyle = '#ffe2ad'; c2.lineWidth = 1.3; c2.beginPath();
+        for (let x = v.cl; x <= v.cr + 0.1; x += 3) { if (x === v.cl) c2.moveTo(x, sy(x)); else c2.lineTo(x, sy(x)); }
+        c2.stroke();
+        if (ts > 0 && ts < 95) {
+          const R = (v.c1 - v.c0) * 0.2 * ss(0, 30, ts) * (1 - ss(70, 95, ts)), by = v.c1 - R - (ts > 35 ? (ts - 35) * 0.9 * k : 0);
+          if (R > 0.5 && by > sy(v.cx) + R * 0.4) { c2.fillStyle = 'rgba(255,236,205,0.28)'; c2.strokeStyle = '#fff1d6'; c2.lineWidth = 1.2; c2.beginPath(); c2.arc(v.cx, by, R, 0, 6.283); c2.fill(); c2.stroke(); }
+        }
+        const cpk = Math.cos(2 * Math.PI * ts / 110);
+        if (ts > 60 && cpk > 0.82 && tt < ST[3]) {
+          const g = (cpk - 0.82) / 0.18 * Math.exp(-ts / 300), gy = sy(v.cx);
+          const gr = c2.createRadialGradient(v.cx, gy + 6, 0, v.cx, gy + 6, v.vw * 0.14);
+          gr.addColorStop(0, 'rgba(255,250,215,' + (0.55 * g) + ')'); gr.addColorStop(1, 'rgba(255,250,215,0)');
+          c2.fillStyle = gr; c2.fillRect(v.cx - v.vw * 0.15, gy - v.vw * 0.12, v.vw * 0.3, v.vw * 0.26);
+        }
+      }
+      /* (c) jet */
+      const j0 = ST[2] + 20, head = Math.min(v.yb, v.c1 + (tt - j0) * 2.2 * k), jtop = v.c1 + Math.max(0, tt - (ST[3] - 50)) * 3 * k;
+      if (tt >= j0 && tt < ST[3] && jtop < head) {
+        const L = [], R = [];
+        for (let y = jtop; y <= head; y += 3) {
+          const s = (y - v.c1) / (v.yb - v.c1), w = v.jw * (1 + 0.45 * s * Math.sin(y * 0.24 - tt * 0.35));
+          L.push([v.cx - w, y]); R.push([v.cx + w, y]);
+        }
+        c2.beginPath(); L.forEach((p, i) => i ? c2.lineTo(p[0], p[1]) : c2.moveTo(p[0], p[1])); R.reverse().forEach(p => c2.lineTo(p[0], p[1])); c2.closePath();
+        const gJ = c2.createLinearGradient(0, v.c1, 0, v.yb); gJ.addColorStop(0, '#ffb35c'); gJ.addColorStop(1, '#ff6a2b');
+        c2.fillStyle = gJ; c2.fill();
+        if (head < v.yb) { c2.fillStyle = '#ff7a32'; c2.beginPath(); c2.arc(v.cx, head, v.jw * 1.25, 0, 6.283); c2.fill(); }
+      }
+      /* fragments */
+      for (const f of frags) {
+        const T = Math.max(0, 1 - f.age / 150);
+        c2.fillStyle = T > 0.5 ? mix([255, 122, 50], [255, 214, 122], (T - 0.5) * 2) : mix([122, 59, 31], [255, 122, 50], T * 2);
+        c2.beginPath(); c2.arc(f.x, f.y, f.r, 0, 6.283); c2.fill();
+      }
+      /* debris bed */
+      let hmax = 0; for (const h of hm) if (h > hmax) hmax = h;
+      if (hmax > 0.5) {
+        c2.beginPath(); c2.moveTo(v.ka, v.cat);
+        for (let i = 0; i < v.N; i++) c2.lineTo(v.ka + (i + 0.5) * v.dx, v.cat - hm[i]);
+        c2.lineTo(v.kb, v.cat); c2.closePath();
+        const gB = c2.createLinearGradient(0, v.cat - hmax, 0, v.cat); gB.addColorStop(0, '#8e4524'); gB.addColorStop(1, '#4a2314');
+        c2.fillStyle = gB; c2.fill();
+        c2.strokeStyle = '#c4673a'; c2.lineWidth = 1.1; c2.stroke();
+        const hot = tt > ST[4] ? 1 : 0.35;
+        for (const s of spk) {
+          const i = Math.min(v.N - 1, Math.floor(s.u * v.N)); if (hm[i] < 2.5) continue;
+          c2.fillStyle = ef > 0.02 && s.v < 0.3 ? 'rgba(255,207,90,' + (0.85 * ef) + ')' : 'rgba(255,160,90,' + (hot * (0.3 + 0.3 * Math.sin(tt * 0.08 + s.ph))) + ')';
+          c2.fillRect(v.ka + s.u * (v.kb - v.ka) - 0.8, v.cat - s.v * hm[i] - 0.8, 1.7, 1.7);
+        }
+      }
+      /* core catcher plate, attacked by the debris–steel eutectic in (f) */
+      const pt = v.pt, ab = i => hm[i] < 1.5 ? 0 : ef * pt * (0.18 + 0.6 * v.nz[i]) * (0.75 + 0.25 * hm[i] / (hmax || 1));
+      c2.beginPath(); c2.moveTo(v.ka - 3, v.cat + 1);
+      for (let i = 0; i < v.N; i++) c2.lineTo(v.ka + (i + 0.5) * v.dx, v.cat + 1 + ab(i));
+      c2.lineTo(v.kb + 3, v.cat + 1); c2.lineTo(v.kb + 3, v.cat + 1 + pt); c2.lineTo(v.ka - 3, v.cat + 1 + pt); c2.closePath();
+      c2.fillStyle = '#46557a'; c2.fill(); c2.strokeStyle = '#c9d6f5'; c2.lineWidth = 1.2; c2.stroke();
+      if (ef > 0.01) {
+        c2.beginPath(); c2.moveTo(v.ka, v.cat);
+        for (let i = 0; i < v.N; i++) c2.lineTo(v.ka + (i + 0.5) * v.dx, v.cat - (hm[i] > 1.5 ? ef * 1.6 * k * (0.6 + 0.8 * v.nz[i]) : 0));
+        c2.lineTo(v.kb, v.cat);
+        for (let i = v.N - 1; i >= 0; i--) c2.lineTo(v.ka + (i + 0.5) * v.dx, v.cat + 1 + ab(i));
+        c2.closePath(); c2.fillStyle = 'rgba(255,207,90,' + Math.min(0.95, ef * 3) + ')'; c2.fill();
+        const gl = c2.createLinearGradient(0, v.cat - 6 * k, 0, v.cat + 1 + pt + 6 * k);
+        gl.addColorStop(0, 'rgba(255,190,90,0)'); gl.addColorStop(0.5, 'rgba(255,190,90,' + (0.22 * ef) + ')'); gl.addColorStop(1, 'rgba(255,190,90,0)');
+        c2.fillStyle = gl; c2.fillRect(v.ka, v.cat - 6 * k, v.kb - v.ka, pt + 13 * k);
+      }
+      c2.strokeStyle = '#c9d6f5'; c2.lineWidth = 1.6; c2.beginPath();
+      c2.moveTo(v.ka - 3, v.cat - 9 * k); c2.lineTo(v.ka - 3, v.cat + 1); c2.moveTo(v.kb + 3, v.cat - 9 * k); c2.lineTo(v.kb + 3, v.cat + 1);
+      c2.moveTo(v.ka + v.vw * 0.06, v.cat + 1 + pt); c2.lineTo(v.ka + v.vw * 0.06, v.y1 - 3); c2.moveTo(v.kb - v.vw * 0.06, v.cat + 1 + pt); c2.lineTo(v.kb - v.vw * 0.06, v.y1 - 3);
+      c2.stroke();
+      /* coolant convection in the lower plenum */
+      const cva = (dep0 ? ss(dep0 + 20, dep0 + 100, tt) : 0) * (1 - ss(TC - 40, TC - 10, tt));
+      if (cva > 0.01) {
+        c2.globalAlpha = cva; c2.strokeStyle = 'rgba(108,198,255,0.55)'; c2.lineWidth = 1.3; c2.setLineDash([5, 6]); c2.lineDashOffset = tt * 0.6;
+        const cy = v.yb + (v.cat - v.yb) * 0.42, rx = v.vw * 0.12, ry = (v.cat - v.yb) * 0.36;
+        c2.beginPath(); c2.ellipse(v.cx - v.vw * 0.19, cy, rx, ry, 0, -0.2, 2.9, true); c2.stroke();
+        c2.beginPath(); c2.ellipse(v.cx + v.vw * 0.19, cy, rx, ry, 0, Math.PI + 0.2, Math.PI - 2.9, false); c2.stroke();
+        c2.setLineDash([]); c2.globalAlpha = 1;
+      }
+      /* vapor bubbles */
+      c2.strokeStyle = 'rgba(232,242,255,0.8)'; c2.lineWidth = 1;
+      for (const b of bubs) { c2.beginPath(); c2.arc(b.x, b.y, b.r, 0, 6.283); c2.stroke(); }
+      c2.restore();
+      /* structures */
+      const ui0 = v.cx - v.vw * 0.19, ui1 = v.cx + v.vw * 0.19, uiB = v.c0 - v.vh * 0.055;
+      c2.fillStyle = '#0e1a36'; c2.fillRect(ui0, v.roof, ui1 - ui0, uiB - v.roof);
+      c2.strokeStyle = 'rgba(201,214,245,0.55)'; c2.lineWidth = 1; c2.strokeRect(ui0, v.roof, ui1 - ui0, uiB - v.roof);
+      c2.beginPath(); for (let x = ui0 + 6; x < ui1 - 2; x += 7) { c2.moveTo(x, v.roof + 3); c2.lineTo(x, uiB - 3); } c2.stroke();
+      c2.strokeStyle = '#c9d6f5'; c2.lineWidth = 1.2; c2.beginPath();
+      v.crI.forEach(ci => { const x = v.cl + (ci + 0.5) * v.sw; c2.moveTo(x, v.roof); c2.lineTo(x, v.c0); });
+      c2.moveTo(v.cl - 2, v.c0 - v.vh * 0.035); c2.lineTo(v.cl - 2, v.sp); c2.moveTo(v.cr + 2, v.c0 - v.vh * 0.035); c2.lineTo(v.cr + 2, v.sp);
+      c2.stroke();
+      /* core support plate: heated by the pool near the end of sloshing, then breached so the melt can drain */
+      const hp = ss(ST[2] - 130, ST[2] - 50, tt) * (1 - ss(ST[3] - 20, ST[3] + 80, tt)), gap = v.jw * 2.2 * ss(ST[2] - 50, ST[2] + 10, tt);
+      if (hp > 0.01) {
+        const gw = v.vw * (0.06 + 0.1 * hp), gg = c2.createRadialGradient(v.cx, v.sp, 0, v.cx, v.sp, gw);
+        gg.addColorStop(0, 'rgba(255,150,70,' + (0.7 * hp) + ')'); gg.addColorStop(1, 'rgba(255,150,70,0)');
+        c2.fillStyle = gg; c2.fillRect(v.cx - gw, v.sp - gw * 0.5, gw * 2, gw);
+      }
+      c2.strokeStyle = '#dfe8ff'; c2.lineWidth = 2.6; c2.beginPath();
+      if (gap > 0.3) { c2.moveTo(v.x0, v.sp); c2.lineTo(v.cx - gap, v.sp); c2.moveTo(v.cx + gap, v.sp); c2.lineTo(v.x1, v.sp); }
+      else { c2.moveTo(v.x0, v.sp); c2.lineTo(v.x1, v.sp); }
+      c2.stroke();
+      /* once the discharge stops, the melt left in the breach freezes and plugs it */
+      const pl = ss(ST[3] - 45, ST[3] + 30, tt);
+      if (pl > 0.01 && gap > 0.3) {
+        const cool = ss(ST[3], ST[3] + 160, tt), th = Math.max(4, 5 * k), w = gap * pl;
+        c2.fillStyle = mix([255, 150, 70], [112, 58, 32], cool);
+        c2.fillRect(v.cx - gap, v.sp - th / 2, w, th); c2.fillRect(v.cx + gap - w, v.sp - th / 2, w, th);
+        if (pl > 0.9) {
+          const dh = (pl - 0.9) / 0.1 * 6 * k;
+          c2.beginPath(); c2.moveTo(v.cx - gap * 0.7, v.sp + th / 2 - 0.5); c2.quadraticCurveTo(v.cx, v.sp + th / 2 + dh * 1.6, v.cx + gap * 0.7, v.sp + th / 2 - 0.5); c2.closePath(); c2.fill();
+        }
+        c2.strokeStyle = 'rgba(255,200,150,' + (0.35 * (1 - cool)) + ')'; c2.lineWidth = 1; c2.strokeRect(v.cx - gap, v.sp - th / 2, gap * 2, th);
+      }
+      if (hp > 0.01) {
+        c2.strokeStyle = 'rgba(255,170,90,' + hp + ')'; c2.lineWidth = 2.6; c2.beginPath();
+        c2.moveTo(v.cx - gap - v.vw * 0.05 * hp, v.sp); c2.lineTo(v.cx - gap, v.sp); c2.moveTo(v.cx + gap, v.sp); c2.lineTo(v.cx + gap + v.vw * 0.05 * hp, v.sp);
+        if (gap <= 0.3) { c2.moveTo(v.cx - v.vw * 0.05 * hp, v.sp); c2.lineTo(v.cx + v.vw * 0.05 * hp, v.sp); }
+        c2.stroke();
+      }
+      c2.fillStyle = '#0e1a36'; c2.strokeStyle = '#c9d6f5'; c2.lineWidth = 1.4;
+      c2.fillRect(v.x0 - 8, v.y0, v.vw + 16, v.roof - v.y0); c2.strokeRect(v.x0 - 8, v.y0, v.vw + 16, v.roof - v.y0);
+      c2.strokeStyle = '#dfe8ff'; c2.lineWidth = 2; vpath(v); c2.stroke();
+      /* labels */
+      const fs = v.narrow ? 11 : 12.5;
+      c2.font = '500 ' + fs + 'px ' + font; c2.textBaseline = 'alphabetic';
+      if (!v.narrow) { lbl2(v.x1 - 8, v.na + 16, lb.na, '#7f9bd6', 'right'); lbl2(v.cx, v.y1 - 6, lb.cc, '#8ea0c6', 'center'); }
+      /* stage markers in the vessel */
+      const mr = Math.max(7.5, 9 * k), yc = (v.c0 + v.c1) / 2;
+      const M = [
+        [v.x0 + (v.cl - v.x0) * 0.45, yc, v.cl + v.sw * v.crI[0] + 1, yc],
+        [v.x1 - (v.x1 - v.cr) * 0.45, v.c0 + (v.c1 - v.c0) * 0.3, v.cr + 2, v.c0 + (v.c1 - v.c0) * 0.3],
+        [v.cx + v.vw * 0.17, (v.sp + v.yb) / 2 + 4, v.cx + v.jw * 1.8, (v.sp + v.yb) / 2 + 4],
+        [v.x0 + (v.ka - v.x0) * 0.5, v.cat - v.vh * 0.14, v.ka + v.vw * 0.03, v.cat - v.vh * 0.03],
+        [v.x1 - (v.x1 - v.kb) * 0.5, v.cat - v.vh * 0.14, v.kb - v.vw * 0.03, v.cat - v.vh * 0.03],
+        [v.kb - v.vw * 0.15, v.cat + 1 + v.pt + (v.y1 - v.cat - v.pt) * 0.5, v.kb - v.vw * 0.15, v.cat + 1 + v.pt]];
+      c2.font = '700 ' + Math.round(mr * 1.15) + 'px ' + font; c2.textBaseline = 'middle';
+      M.forEach((m, i) => {
+        const on = act[i];
+        if (m[2] != null) { c2.strokeStyle = on ? 'rgba(255,190,140,0.8)' : 'rgba(160,185,235,0.35)'; c2.lineWidth = 1; const dx = m[2] - m[0], dy = m[3] - m[1], dl = Math.hypot(dx, dy) || 1; c2.beginPath(); c2.moveTo(m[0] + dx / dl * mr, m[1] + dy / dl * mr); c2.lineTo(m[2], m[3]); c2.stroke(); }
+        c2.beginPath(); c2.arc(m[0], m[1], mr, 0, 6.283);
+        c2.fillStyle = on ? '#ff7a3c' : '#0e1a36'; c2.fill();
+        c2.strokeStyle = on ? '#ffd2b0' : 'rgba(160,185,235,0.55)'; c2.lineWidth = 1.2; c2.stroke();
+        c2.fillStyle = on ? '#ffffff' : '#93a3c6'; c2.textAlign = 'center'; c2.fillText('abcdef'[i], m[0], m[1] + 0.5);
+      });
+      /* stage list */
+      c2.textBaseline = 'alphabetic';
+      const px = v.px, top = v.y0 + (v.narrow ? 10 : 28), bot = H2 - 60, step = Math.min(v.narrow ? 34 : 58, (bot - top) / 5);
+      if (!v.narrow) { c2.font = '600 12px ' + font; c2.fillStyle = '#7f91b8'; c2.textAlign = 'left'; c2.fillText(lb.h, px + 2, v.y0 + 10); }
+      c2.strokeStyle = 'rgba(160,185,235,0.25)'; c2.lineWidth = 1; c2.beginPath(); c2.moveTo(px + 7, top + 6); c2.lineTo(px + 7, top + 6 + step * 5); c2.stroke();
+      const tf0 = v.narrow ? 11.5 : 13.5, avail = v.pw - 24;
+      ['a', 'b', 'c', 'd', 'e', 'f'].forEach((key, i) => {
+        const y = top + 6 + i * step, on = act[i], s0 = stageStart(i), prog = Math.min(1, Math.max(0, (tt - s0) / (ST[i + 1] - s0)));
+        c2.beginPath(); c2.arc(px + 7, y, on ? 5 : 3.5, 0, 6.283); c2.fillStyle = on ? '#ff7a3c' : '#3b4a6e'; c2.fill();
+        let tf = tf0; c2.font = '700 ' + tf + 'px ' + font;
+        let s = '(' + key + ') ' + lb[key];
+        if (c2.measureText(s).width > avail) s = '(' + key + ') ' + lb[key + 's'];
+        while (tf > 9.5 && c2.measureText(s).width > avail) { tf -= 0.5; c2.font = '700 ' + tf + 'px ' + font; }
+        c2.font = (on ? '700 ' : '500 ') + tf + 'px ' + font;
+        c2.fillStyle = on ? '#ffffff' : '#7083a8'; c2.textAlign = 'left'; c2.fillText(s, px + 18, y + tf * 0.36);
+        if (on) { c2.fillStyle = 'rgba(255,255,255,0.1)'; c2.fillRect(px + 18, y + 10, avail - 6, 2); c2.fillStyle = '#ff7a3c'; c2.fillRect(px + 18, y + 10, (avail - 6) * Math.min(1, prog), 2); }
+      });
+      /* fade between cycles */
+      const fo = tt < 20 ? 1 - tt / 20 : tt > TC - 30 ? (tt - (TC - 30)) / 30 : 0;
+      if (fo > 0) { c2.fillStyle = 'rgba(8,17,36,' + fo + ')'; c2.fillRect(0, 0, W2, H2); }
+    }
+    function loop2() { raf2 = 0; if (paused || !vis2) return; tick2(); draw2(); raf2 = requestAnimationFrame(loop2); }
+    function kick2() { if (!raf2 && !paused && vis2) raf2 = requestAnimationFrame(loop2); }
+    new ResizeObserver(() => { lay2(); draw2(); }).observe(cv2);
+    new IntersectionObserver(es => { vis2 = es[0].isIntersecting && !document.hidden && !cv2.hidden; kick2(); }).observe(cv2);
+    document.addEventListener('visibilitychange', () => { vis2 = !document.hidden && !cv2.hidden; kick2(); });
+    playBtn.addEventListener('click', () => kick2());
+    langBtns.forEach(b => b.addEventListener('click', () => draw2()));
+    /* switch between the two schematics */
+    const tabs = [...document.querySelectorAll('.simtabs button')];
+    tabs.forEach(b => b.addEventListener('click', () => {
+      const s = b.dataset.s;
+      tabs.forEach(x => x.setAttribute('aria-selected', String(x === b)));
+      cv.hidden = s !== 'aer'; cv2.hidden = s !== 'cda';
+      document.querySelectorAll('[data-cap]').forEach(el => { el.hidden = el.dataset.cap !== s; });
+    }));
+  }
 
 }
 </script>
