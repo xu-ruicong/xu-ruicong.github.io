@@ -92,9 +92,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lkb{grid-area:lk}
 .figb{grid-area:fig;margin:0}
 .who{display:flex;align-items:center;gap:clamp(16px,2.4vw,26px)}
-.ph{position:relative;flex:none;width:120px;height:120px}
-.ph img{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;position:relative;border:3px solid var(--night)}
-.ph::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 200deg,var(--glow),var(--cher),#9b7bff00,var(--laser),var(--glow))}
+.ph{position:relative;flex:none;width:150px;height:200px}
+.ph img{width:150px;height:200px;border-radius:18px;object-fit:cover;object-position:50% 30%;display:block;position:relative;border:3px solid var(--night)}
+.ph::before{content:"";position:absolute;inset:-5px;border-radius:22px;background:conic-gradient(from 200deg,var(--glow),var(--cher),#9b7bff00,var(--laser),var(--glow))}
 .hero h1{font-size:clamp(34px,3.8vw,50px);font-weight:700;color:#fff;line-height:1.02}
 .hero h1 small{display:block;font:500 clamp(18px,2vw,22px) var(--disp);color:var(--glow);letter-spacing:0;margin-top:12px}
 .role{margin:22px 0 0;font-size:17px;color:#dbe4fa;line-height:1.55;text-wrap:pretty}
@@ -128,14 +128,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--disp);color:#fff;font-variant-numeric:tabular-nums}
 .stats span{display:block;font-size:14px;color:#9fb0d4;margin-top:8px}
 @media (max-width:900px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"id" "fig" "lk"}.stage{height:280px}}
-@media (max-width:600px){.prof{gap:8px}.prof a{font-size:13px;gap:8px;padding:0 10px 0 8px;min-height:44px}.prof i{flex-basis:24px;width:24px;height:24px;font-size:10px}.simtabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.simtabs button{font-size:12.5px;line-height:1.25;padding:5px 8px}.ph,.ph img{width:88px;height:88px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
+@media (max-width:600px){.prof{gap:8px}.prof a{font-size:13px;gap:8px;padding:0 10px 0 8px;min-height:44px}.prof i{flex-basis:24px;width:24px;height:24px;font-size:10px}.simtabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.simtabs button{font-size:12.5px;line-height:1.25;padding:5px 8px}.ph,.ph img{width:96px;height:128px}.ph img{border-radius:14px}.ph::before{border-radius:18px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div,.stats div:nth-child(n+6){padding:16px 10px 18px 0;border-top:0}.stats span{font-size:13px}.stage{height:250px}}
 </style>
 <section class="hero">
   <div class="wrap">
     <div class="hg">
       <div class="idb">
         <div class="who">
-          <div class="ph"><img src="photo.webp" alt="Ruicong Xu" width="120" height="120"></div>
+          <div class="ph"><img src="photo.webp" alt="Ruicong Xu" width="150" height="200"></div>
           <h1>
             <span lang="en">Ruicong Xu<small>Ph.D. · 徐锐聪</small></span><span lang="fr">Ruicong Xu<small>Ph.D. · 徐锐聪</small></span>
             <span lang="ja">徐 鋭聡<small>Dr. Ruicong Xu</small></span>
