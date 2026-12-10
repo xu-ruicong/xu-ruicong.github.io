@@ -1137,7 +1137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     WL = worldLayout();
     cyc = 0; resetSim(); if (reduce) for (let i = 0; i < 620; i++) tick();
   }
-  const T1 = 1440, ZD = 150, HOLD = 600, FOUT = 60, FIN = 40, CYC = T1 + ZD + HOLD + FOUT;
+  const T1 = 1440, ZD = 150, HOLD = 900, FOUT = 60, FIN = 40, CYC = T1 + ZD + HOLD + FOUT;
   function worldLayout() {
     const nar = W < 520, cw = W * (nar ? 0.44 : 0.4), ch = cw * H / W;
     const cx0 = W - cw - W * 0.03, cy0 = H * (nar ? 0.17 : 0.15);
@@ -1448,7 +1448,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     const ov = t > CYC - FOUT ? Math.min(1, 1 - (CYC - t) / FOUT) : (cyc && t < FIN ? 1 - t / FIN : 0);
     if (ov > 0) { ctx.globalAlpha = ov; ctx.fillStyle = '#081124'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
   }
-  function loop() { raf = 0; if (paused || !visible) return; tick(); render(); raf = requestAnimationFrame(loop); }
+  /* time-based stepping: 90 simulation steps per second (1.5x the original 60), same speed on 60/120 Hz screens */
+  let lastT = 0, accT = 0; const TPS = 90;
+  function loop(now) { raf = 0; if (paused || !visible) { lastT = 0; return; }
+    const dt = lastT ? Math.min(0.1, (now - lastT) / 1000) : 0; lastT = now;
+    accT += dt * TPS; let n = Math.floor(accT); accT -= n; n = Math.min(n, 6);
+    for (let i = 0; i < n; i++) tick(); render(); raf = requestAnimationFrame(loop); }
   function kick() { if (!raf && !paused && visible) raf = requestAnimationFrame(loop); }
   const simObserver = new ResizeObserver(() => { layout(); render(); });
   simObserver.observe(cv);
@@ -1845,7 +1850,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       const fo = tt < 20 ? 1 - tt / 20 : tt > TC - 30 ? (tt - (TC - 30)) / 30 : 0;
       if (fo > 0) { c2.fillStyle = 'rgba(8,17,36,' + fo + ')'; c2.fillRect(0, 0, W2, H2); }
     }
-    function loop2() { raf2 = 0; if (paused || !vis2) return; tick2(); draw2(); raf2 = requestAnimationFrame(loop2); }
+    let last2 = 0, acc2 = 0;
+    function loop2(now) { raf2 = 0; if (paused || !vis2) { last2 = 0; return; }
+      const dt = last2 ? Math.min(0.1, (now - last2) / 1000) : 0; last2 = now;
+      acc2 += dt * 90; let n = Math.floor(acc2); acc2 -= n; n = Math.min(n, 6);
+      for (let i = 0; i < n; i++) tick2(); draw2(); raf2 = requestAnimationFrame(loop2); }
     function kick2() { if (!raf2 && !paused && vis2) raf2 = requestAnimationFrame(loop2); }
     new ResizeObserver(() => { lay2(); draw2(); }).observe(cv2);
     new IntersectionObserver(es => { vis2 = es[0].isIntersecting && !document.hidden && !cv2.hidden; kick2(); }).observe(cv2);
