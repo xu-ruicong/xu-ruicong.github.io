@@ -256,6 +256,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .cn button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .cn button:hover{border-color:var(--link);color:var(--link)}
 .fnote{font-size:13px;color:var(--mute);margin:6px 0 0}
+.carousel{--fl:0px;--fr:56px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.carousel.end{--fr:0px}
+.cdots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:2px 0 10px;min-height:8px}
+.cdots button{position:relative;width:8px;height:8px;padding:0;border:0;border-radius:999px;background:color-mix(in srgb,var(--mute) 30%,transparent);cursor:pointer;overflow:hidden;transition:width .3s ease,background .3s}
+.cdots button::before{content:"";position:absolute;inset:-8px -3px}
+.cdots button.on{width:30px;background:color-mix(in srgb,var(--cher) 28%,transparent)}
+.cdots button.on::after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:inherit;background:var(--cher)}
+.cdots.auto button.on::after{width:0;animation:cfill 4s linear forwards}
+@keyframes cfill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.cdots.auto button.on::after{animation:none;width:100%}}
 </style>
 <section class="sec feat" aria-labelledby="fh">
   <div class="wrap">
@@ -279,6 +289,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 <a class="fc" href="https://doi.org/10.1016/j.nucengdes.2023.112624"><div class="cover"><img src="img/f-ned23.webp" alt="Figure from the paper" loading="lazy"><div class="badges"><span>IF 2.5</span><span class="jq">Q1</span><span class="z" lang="zh-CN">新锐3区</span></div><span class="yr">2023</span></div><div class="fb"><span class="jn2">Nuclear Engineering and Design</span><span class="ft">Numerical study of debris bed formation behavior for severe accident in sodium-cooled fast reactor by using least square MPS-DEM method</span><span class="kf"><span lang="en">Proposed and validated a coupled LSMPS-DEM method for simulating debris bed formation in sodium-cooled fast reactors, revealing the strong influence of debris properties on sedimentation, accumulation and the final bed configuration.</span><span lang="fr">Proposition et validation d’une méthode couplée LSMPS-DEM pour simuler la formation des lits de débris dans les réacteurs à neutrons rapides refroidis au sodium, révélant l’influence marquée des propriétés des débris sur la sédimentation, l’accumulation et la forme finale du lit.</span><span lang="ja">LSMPS-DEM 連成手法を提案・検証してナトリウム冷却高速炉のデブリベッド形成を解析し、デブリ物性が沈降・堆積過程と最終的なベッド形状に大きく影響することを明らかにした。</span><span lang="zh-CN">提出并验证了 LSMPS-DEM 耦合方法用于钠冷快堆碎片床形成模拟，揭示了碎片物性对沉降、堆积过程及最终床形的显著影响。</span></span><span class="fj">415: 112624, 2023</span></div></a>
 <a class="fc" href="https://doi.org/10.1016/j.nucengdes.2022.111866"><div class="cover"><img src="img/f-ned22.webp" alt="Figure from the paper" loading="lazy"><div class="badges"><span>IF 2.5</span><span class="jq">Q1</span><span class="z" lang="zh-CN">新锐3区</span></div><span class="yr">2022</span></div><div class="fb"><span class="jn2">Nuclear Engineering and Design</span><span class="ft">Investigations on flow-regime characteristics during debris bed formation behavior in sodium-cooled fast reactor by releasing high-temperature particles</span><span class="kf"><span lang="en">Through experiments releasing high-temperature particles, found that coolant boiling caused by the falling hot particles centralizes particle accumulation and weakens pool convection, potentially shifting the flow regime, and developed a debris bed formation prediction model that evaluates this boiling effect.</span><span lang="fr">Des expériences avec des particules chaudes ont montré que l’ébullition provoquée par la chute des particules chaudes centralise l’accumulation et atténue la convection du bain, pouvant modifier le régime d’écoulement, et ont permis de développer un modèle de prédiction de la formation du lit de débris qui évalue cet effet d’ébullition.</span><span lang="ja">高温粒子落下実験により、落下する高温粒子が引き起こす冷却材沸騰が粒子堆積を中央に集中させプール内対流を弱めて流動様式の遷移を引き起こしうることを見いだし、この沸騰効果を評価できるデブリベッド形成予測モデルを開発した。</span><span lang="zh-CN">通过高温颗粒释放实验，发现下落高温颗粒引起的冷却剂沸腾使颗粒堆积更集中并削弱池内对流，可能引起流型转变，并开发了评估该沸腾效应的碎片床形成预测模型。</span></span><span class="fj">395: 111866, 2022</span></div></a>
     </div>
+    <div class="cdots" id="cdots" role="group" aria-label="Featured papers"></div>
     <p class="fnote"><span lang="en">IF: journal impact factor. Q1–Q4: journal quartile.</span><span lang="fr">IF : facteur d’impact de la revue. Q1–Q4 : quartile de la revue.</span><span lang="ja">IF：インパクトファクター。Q1〜Q4：分野内でのジャーナルの四分位ランク。</span><span lang="zh-CN">IF：影响因子；Q1–Q4：JCR 期刊分区；新锐：新锐期刊分区。</span></p>
   </div>
 </section>
@@ -1164,12 +1175,68 @@ a.rcl:hover .rj,a.rcl:focus-visible .rj{color:color-mix(in srgb,var(--k) 80%,var
   }
 
 
-  /* featured carousel */
+  /* featured carousel: arrows, position dots, and auto-advance every 4 s while it is on screen and not being touched */
+  (() => {
   const car = document.getElementById('car');
-  function step(dir) { const c = car.querySelector('.fc'); const w = c ? c.getBoundingClientRect().width + 18 : 320; car.scrollBy({left: dir * w, behavior: 'smooth'}); }
-  document.getElementById('prev').addEventListener('click', () => step(-1));
-  document.getElementById('next').addEventListener('click', () => step(1));
+  const cdots = document.getElementById('cdots');
+  const AUTO = 4000;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pages = 1, hover = false, held = false, focused = false, inView = false, ctimer = null, dotEls = [];
+  const stepW = () => { const c = car.querySelector('.fc'); return c ? c.getBoundingClientRect().width + 18 : 320; };
+  const maxLeft = () => Math.max(0, car.scrollWidth - car.clientWidth);
+  function curIdx() { if (car.scrollLeft >= maxLeft() - 4) return pages - 1; return Math.min(pages - 1, Math.round(car.scrollLeft / stepW())); }
+  function go(i) { car.scrollTo({left: i >= pages - 1 ? maxLeft() : i * stepW(), behavior: 'smooth'}); }
+  function step(dir) { const i = curIdx() + dir; go(i < 0 ? 0 : Math.min(i, pages - 1)); }
+  function buildDots() {
+    const n = maxLeft() > 4 ? Math.round(maxLeft() / stepW()) + 1 : 1;
+    if (n === pages && dotEls.length) return;
+    pages = n; cdots.textContent = ''; dotEls = [];
+    if (pages < 2) return;
+    for (let i = 0; i < pages; i++) {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show paper ' + (i + 1));
+      b.addEventListener('click', () => { go(i); schedule(); });
+      cdots.appendChild(b); dotEls.push(b);
+    }
+  }
+  let lastIdx = -1;
+  function carRender() {
+    const i = curIdx();
+    car.classList.toggle('mid', car.scrollLeft > 4); car.classList.toggle('end', car.scrollLeft >= maxLeft() - 4);
+    if (i !== lastIdx) { dotEls.forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-current', k === i ? 'true' : 'false'); }); lastIdx = i; }
+  }
+  const running = () => !reduceMotion && inView && !hover && !held && !focused && !document.hidden && pages > 1;
+  function schedule() {
+    clearTimeout(ctimer);
+    /* restart the progress fill on the active dot */
+    cdots.classList.remove('auto'); void cdots.offsetWidth;
+    if (!running()) return;
+    cdots.classList.add('auto');
+    ctimer = setTimeout(() => { const i = curIdx(); go(i >= pages - 1 ? 0 : i + 1); }, AUTO);
+  }
+  let scrollEndT = null;
+  car.addEventListener('scroll', () => {
+    requestAnimationFrame(carRender);
+    clearTimeout(scrollEndT); scrollEndT = setTimeout(schedule, 140);   /* next 4 s count starts once the slide has settled */
+  }, {passive: true});
+  document.getElementById('prev').addEventListener('click', () => { step(-1); schedule(); });
+  document.getElementById('next').addEventListener('click', () => { step(1); schedule(); });
   car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  car.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+  car.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+  car.addEventListener('touchstart', () => { held = true; schedule(); }, {passive: true});
+  const release = () => { held = false; schedule(); };
+  car.addEventListener('touchend', release, {passive: true}); car.addEventListener('touchcancel', release, {passive: true});
+  /* pause while a keyboard user is inside the carousel (mouse clicks do not count) */
+  const kbFocus = () => { try { return car.matches(':focus-visible') || !!car.querySelector(':focus-visible'); } catch (e) { return false; } };
+  car.addEventListener('focusin', () => { focused = kbFocus(); schedule(); });
+  car.addEventListener('focusout', () => setTimeout(() => { focused = kbFocus(); schedule(); }, 0));
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; schedule(); }, {threshold: 0.5}).observe(car);
+  }
+  const relayout = () => { buildDots(); lastIdx = -1; carRender(); };
+  window.addEventListener('resize', relayout); window.addEventListener('load', relayout); relayout();
+  })();
 
   /* publications: search, lead filter, collapsible groups */
   const leadBtn = document.getElementById('leadBtn'), allBtn = document.getElementById('allBtn');
